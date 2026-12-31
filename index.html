@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PMII Komisariat UNIBA Madura - Pergerakan Mahasiswa Islam Indonesia</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        pmii: {
+                            blue: '#002B7F',      // Biru Khas PMII
+                            dark: '#001A4E',      // Biru Gelap
+                            light: '#1E4DB7',     // Biru Terang
+                            yellow: '#FFD100',    // Kuning Khas PMII
+                            yellowHover: '#E5BC00'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle grid pattern for Hero */
+        .hero-pattern {
+            background-color: #002B7F;
+            background-image: radial-gradient(rgba(255, 209, 0, 0.12) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-pmii-yellow selection:text-pmii-blue">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-pmii-blue/95 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & Brand -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div id="site-logo-box" class="w-11 h-11 rounded-xl bg-pmii-yellow flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform overflow-hidden">
+                        <!-- Simple Geometric Emblem representing PMII Star/Shield -->
+                        <svg id="site-logo-svg" class="w-7 h-7 text-pmii-blue" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L14.8 8.5L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.5L12 2Z"/>
+                        </svg>
+                        <img id="site-logo-img" src="" alt="Logo" class="hidden w-full h-full object-cover">
+                    </div>
+                    <div class="flex flex-col">
+                        <span id="site-brand-title" class="font-heading font-extrabold text-white text-lg leading-tight tracking-wide">PMII <span class="text-pmii-yellow">UNIBA</span></span>
+                        <span id="site-brand-subtitle" class="text-[11px] text-blue-200 font-medium tracking-wider uppercase">Komisariat Madura</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#beranda" class="text-sm font-medium text-white hover:text-pmii-yellow transition-colors">Beranda</a>
+                    <a href="#tentang" class="text-sm font-medium text-blue-100 hover:text-pmii-yellow transition-colors">Tentang Kami</a>
+                    <a href="#rayon" class="text-sm font-medium text-blue-100 hover:text-pmii-yellow transition-colors">Rayon</a>
+                    <a href="#kegiatan" class="text-sm font-medium text-blue-100 hover:text-pmii-yellow transition-colors">Berita & Agenda</a>
+                    <button onclick="openLoginModal('anggota')" class="px-5 py-2.5 rounded-full bg-pmii-yellow hover:bg-pmii-yellowHover text-pmii-blue font-bold text-sm shadow-lg shadow-yellow-500/20 transition-all hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center gap-2">
+                        <i data-lucide="log-in" class="w-4 h-4"></i>
+                        Login Dashboard
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg text-white hover:bg-white/10 transition-colors" aria-label="Buka menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-pmii-dark border-t border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <a href="#beranda" class="block px-3 py-2.5 rounded-lg text-white hover:bg-white/10 font-medium">Beranda</a>
+            <a href="#tentang" class="block px-3 py-2.5 rounded-lg text-blue-100 hover:bg-white/10 font-medium">Tentang Kami</a>
+            <a href="#rayon" class="block px-3 py-2.5 rounded-lg text-blue-100 hover:bg-white/10 font-medium">Rayon</a>
+            <a href="#kegiatan" class="block px-3 py-2.5 rounded-lg text-blue-100 hover:bg-white/10 font-medium">Berita & Agenda</a>
+            <button onclick="openLoginModal('anggota')" class="w-full mt-2 px-5 py-3 rounded-xl bg-pmii-yellow text-pmii-blue font-bold text-center shadow-md flex items-center justify-center gap-2">
+                <i data-lucide="log-in" class="w-4 h-4"></i>
+                Login Dashboard
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero-pattern relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
+        <!-- Decorative Glowing Orbs -->
+        <div class="absolute top-20 right-0 w-96 h-96 bg-pmii-yellow/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-blue-400/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-pmii-yellow text-xs font-semibold uppercase tracking-widest mb-6">
+                        <span class="w-2 h-2 rounded-full bg-pmii-yellow animate-pulse"></span>
+                        <span id="site-hero-tagline">Dzikir, Fikir, Amal Sholeh</span>
+                    </div>
+                    <h1 id="site-hero-title" class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6">
+                        Tangan Terkepal dan <span class="text-pmii-yellow">Maju Ke Muka!</span>
+                    </h1>
+                    <p id="site-hero-desc" class="text-lg text-blue-100 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Selamat datang di website resmi Pengurus Komisariat Pergerakan Mahasiswa Islam Indonesia (PMII) Universitas Bahaudin Mudhary (UNIBA) Madura, Cabang Sumenep.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button onclick="openLoginModal('anggota')" class="px-8 py-4 rounded-xl bg-pmii-yellow hover:bg-pmii-yellowHover text-pmii-blue font-bold text-base shadow-xl shadow-yellow-500/20 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                            Login Dashboard
+                        </button>
+                        <a href="#tentang" class="px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-base backdrop-blur-sm transition-all flex items-center justify-center gap-2">
+                            Kenali Kami Lebih Dekat
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Highlight Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 p-6 sm:p-8 shadow-2xl">
+                        <div class="aspect-[4/3] rounded-2xl overflow-hidden mb-6 bg-pmii-dark relative">
+                            <img src="https://placehold.co/800x600/001A4E/FFD100?text=PMII+UNIBA+MADURA" 
+                                 alt="Kegiatan Kader PMII UNIBA Madura" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://placehold.co/800x600/002B7F/FFFFFF?text=Dokumentasi+PMII'">
+                            <div class="absolute bottom-3 left-3 right-3 bg-pmii-dark/80 backdrop-blur-sm rounded-xl p-3 border border-white/10">
+                                <p class="text-xs text-pmii-yellow font-semibold">MASA PENERIMAAN ANGGOTA BARU</p>
+                                <p class="text-sm text-white font-medium">Terbuka untuk seluruh mahasiswa aktif UNIBA Madura</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                                <p id="site-stat-1" class="font-heading font-bold text-2xl text-pmii-yellow">250+</p>
+                                <p class="text-[11px] text-blue-100 mt-0.5">Kader Aktif</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                                <p id="site-stat-2" class="font-heading font-bold text-2xl text-pmii-yellow">3</p>
+                                <p class="text-[11px] text-blue-100 mt-0.5">Rayon Naungan</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                                <p id="site-stat-3" class="font-heading font-bold text-2xl text-pmii-yellow">15+</p>
+                                <p class="text-[11px] text-blue-100 mt-0.5">Agenda/Tahun</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Kami & NDP / Nilai Dasar -->
+    <section id="tentang" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-pmii-blue font-bold text-sm uppercase tracking-widest">Tentang Komisariat</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4">
+                    Berlandaskan Ahlussunnah wal Jama'ah An-Nahdliyah
+                </h2>
+                <p class="text-slate-600 leading-relaxed">
+                    PMII Komisariat UNIBA Madura hadir sebagai ruang dialektika, pengembangan intelektual, spiritualitas, dan gerakan sosial bagi mahasiswa di Bumi Sumekar.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-pmii-blue/30 hover:shadow-xl transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-pmii-blue text-pmii-yellow flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="book-open" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-slate-900 mb-3">Dzikir (Spiritualitas)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Meneguhkan nilai-nilai keislaman yang moderat (tawasuth), toleran (tasamuh), seimbang (tawazun), dan adil (ta'adul) dalam kehidupan kampus.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-pmii-blue/30 hover:shadow-xl transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-pmii-yellow text-pmii-blue flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="brain" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-slate-900 mb-3">Fikir (Intelektualitas)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Membangun budaya literasi, diskusi kritis, kajian keilmuan, dan penguatan kapasitas akademik serta teknologi bagi setiap kader.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-pmii-blue/30 hover:shadow-xl transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-pmii-blue text-pmii-yellow flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="heart-handshake" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-slate-900 mb-3">Amal Sholeh (Aksi Sosial)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Wujud nyata pengabdian kepada masyarakat, advokasi kebijakan publik, dan kepedulian terhadap lingkungan sekitar Kabupaten Sumenep.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daftar Rayon -->
+    <section id="rayon" class="py-20 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-pmii-blue font-bold text-sm uppercase tracking-widest">Basis Kaderisasi</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
+                        Rayon di Bawah Naungan
+                    </h2>
+                </div>
+                <p class="text-slate-600 max-w-md text-sm">
+                    Kaderisasi PMII UNIBA Madura terbagi dalam beberapa rayon berdasarkan fakultas dan program studi untuk pendampingan yang optimal.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Rayon 1 -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/60 hover:shadow-lg transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-blue-100 text-pmii-blue text-xs font-bold">Fakultas Sains & Teknologi</span>
+                        <i data-lucide="cpu" class="w-5 h-5 text-pmii-blue"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">Rayon Saintek</h3>
+                    <p class="text-slate-600 text-sm mb-4">
+                        Mewadahi mahasiswa Informatika, Sistem Informasi, Teknik Industri, dan program studi sains lainnya.
+                    </p>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-500">
+                        <span>Kajian Teknologi & Nalar Kritis</span>
+                        <span class="text-pmii-blue font-bold">Aktif</span>
+                    </div>
+                </div>
+
+                <!-- Rayon 2 -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/60 hover:shadow-lg transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-yellow-100 text-amber-800 text-xs font-bold">Fakultas Ekonomi & Bisnis</span>
+                        <i data-lucide="trending-up" class="w-5 h-5 text-amber-600"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">Rayon Ekonomi & Bisnis</h3>
+                    <p class="text-slate-600 text-sm mb-4">
+                        Rumah pergerakan bagi mahasiswa Manajemen dan Akuntansi yang fokus pada kewirausahaan dan ekonomi kerakyatan.
+                    </p>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-500">
+                        <span>Kajian Ekonomi & Bisnis</span>
+                        <span class="text-pmii-blue font-bold">Aktif</span>
+                    </div>
+                </div>
+
+                <!-- Rayon 3 -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/60 hover:shadow-lg transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">KOPRI Komisariat</span>
+                        <i data-lucide="sparkles" class="w-5 h-5 text-indigo-600"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">KOPRI UNIBA Madura</h3>
+                    <p class="text-slate-600 text-sm mb-4">
+                        Korps PMII Putri sebagai wadah pengembangan kepemimpinan, keilmuan, dan advokasi hak-hak perempuan.
+                    </p>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-500">
+                        <span>SIG & Kajian Gender</span>
+                        <span class="text-pmii-blue font-bold">Aktif</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Berita & Agenda -->
+    <section id="kegiatan" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-pmii-blue font-bold text-sm uppercase tracking-widest">Informasi Terkini</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
+                    Agenda & Berita Pergerakan
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Artikel 1 -->
+                <article class="rounded-3xl overflow-hidden border border-slate-200 bg-white hover:shadow-xl transition-all flex flex-col">
+                    <img src="https://placehold.co/600x360/002B7F/FFD100?text=MAPABA+PMII+UNIBA" alt="Mapaba" class="w-full h-48 object-cover">
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center gap-2 text-xs text-slate-500 mb-3">
+                            <span class="px-2.5 py-1 rounded-md bg-blue-50 text-pmii-blue font-semibold">Kaderisasi</span>
+                            <span>•</span>
+                            <span>Sumenep</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 mb-2 hover:text-pmii-blue transition-colors">
+                            Pendaftaran Mapaba Raya PMII Komisariat UNIBA Madura Resmi Dibuka
+                        </h3>
+                        <p class="text-sm text-slate-600 mb-4 flex-1">
+                            Kesempatan bagi seluruh mahasiswa baru untuk berproses dan menempa diri menjadi kader ulul albab yang tangguh.
+                        </p>
+                        <a href="#kontak" class="text-sm font-bold text-pmii-blue inline-flex items-center gap-1 hover:gap-2 transition-all">
+                            Info Selengkapnya <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Artikel 3 -->
+                <article class="rounded-3xl overflow-hidden border border-slate-200 bg-white hover:shadow-xl transition-all flex flex-col">
+                    <img src="https://placehold.co/600x360/1E4DB7/FFD100?text=BAKTI+SOSIAL" alt="Bakti Sosial" class="w-full h-48 object-cover">
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center gap-2 text-xs text-slate-500 mb-3">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-semibold">Sosial</span>
+                            <span>•</span>
+                            <span>Pengabdian</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 mb-2 hover:text-pmii-blue transition-colors">
+                            PMII UNIBA Madura Gelar Bakti Sosial & Pengabdian Masyarakat
+                        </h3>
+                        <p class="text-sm text-slate-600 mb-4 flex-1">
+                            Wujud implementasi trilogi Amal Sholeh melalui kegiatan santunan, penghijauan, dan edukasi literasi desa.
+                        </p>
+                        <a href="#kontak" class="text-sm font-bold text-pmii-blue inline-flex items-center gap-1 hover:gap-2 transition-all">
+                            Lihat Dokumentasi <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="kontak" class="bg-pmii-dark text-white pt-16 pb-10 border-t-4 border-pmii-yellow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-pmii-yellow flex items-center justify-center">
+                            <svg class="w-6 h-6 text-pmii-blue" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2L14.8 8.5L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.5L12 2Z"/>
+                            </svg>
+                        </div>
+                        <span class="font-heading font-extrabold text-xl tracking-wide">PMII <span class="text-pmii-yellow">UNIBA MADURA</span></span>
+                    </div>
+                    <p class="text-blue-200 text-sm leading-relaxed mb-6 max-w-sm">
+                        Pergerakan Mahasiswa Islam Indonesia Komisariat Universitas Bahaudin Mudhary Madura. Berproses bersama dalam bingkai Aswaja An-Nahdliyah.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-pmii-yellow hover:text-pmii-blue flex items-center justify-center transition-colors" aria-label="Instagram">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-pmii-yellow hover:text-pmii-blue flex items-center justify-center transition-colors" aria-label="YouTube">
+                            <i data-lucide="youtube" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-pmii-yellow hover:text-pmii-blue flex items-center justify-center transition-colors" aria-label="Email">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h4 class="font-heading font-bold text-pmii-yellow mb-4">Navigasi</h4>
+                    <ul class="space-y-2.5 text-sm text-blue-100">
+                        <li><a href="#beranda" class="hover:text-pmii-yellow transition-colors">Beranda</a></li>
+                        <li><a href="#tentang" class="hover:text-pmii-yellow transition-colors">Tentang Kami</a></li>
+                        <li><a href="#rayon" class="hover:text-pmii-yellow transition-colors">Daftar Rayon</a></li>
+                        <li><a href="#kegiatan" class="hover:text-pmii-yellow transition-colors">Berita & Agenda</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4">
+                    <h4 class="font-heading font-bold text-pmii-yellow mb-4">Sekretariat</h4>
+                    <ul class="space-y-3 text-sm text-blue-100">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-pmii-yellow shrink-0 mt-0.5"></i>
+                            <span id="site-footer-address">Sekitar Kampus UNIBA Madura, Jl. Raya Lenteng, Batuan, Kabupaten Sumenep, Jawa Timur</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-5 h-5 text-pmii-yellow shrink-0"></i>
+                            <span id="site-footer-email">pmii.unibamadura@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-xs text-blue-200/70">
+                &copy; 2026 Pengurus Komisariat PMII UNIBA Madura. Dzikir, Fikir, Amal Sholeh.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Login Dashboard (Pilihan Anggota / Admin) -->
+    <div id="login-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeLoginModal()" class="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors" aria-label="Tutup">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="mb-5 text-center">
+                <div class="w-12 h-12 rounded-2xl bg-pmii-blue text-pmii-yellow flex items-center justify-center mx-auto mb-3 shadow-md">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-heading font-bold text-2xl text-slate-900">Login Dashboard</h3>
+                <p class="text-sm text-slate-500 mt-1">Pilih jenis akun Anda untuk masuk ke sistem.</p>
+            </div>
+
+            <!-- Pilihan Role: Anggota / Admin -->
+            <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 rounded-2xl mb-5">
+                <button type="button" id="role-btn-anggota" onclick="setLoginRole('anggota')" class="py-2.5 px-3 rounded-xl text-xs font-bold transition-all bg-white text-pmii-blue shadow-sm flex items-center justify-center gap-1.5">
+                    <i data-lucide="user" class="w-4 h-4"></i>
+                    Anggota
+                </button>
+                <button type="button" id="role-btn-admin" onclick="setLoginRole('admin')" class="py-2.5 px-3 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5">
+                    <i data-lucide="shield" class="w-4 h-4"></i>
+                    Admin
+                </button>
+            </div>
+
+            <div id="login-error" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex items-center gap-2">
+                <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                <span id="login-error-text">Username atau kata sandi salah.</span>
+            </div>
+
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label id="login-username-label" class="block text-xs font-semibold text-slate-700 mb-1.5">Username Anggota</label>
+                    <input id="login-username" type="text" required placeholder="Masukkan username anggota" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-pmii-blue text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kata Sandi</label>
+                    <input id="login-password" type="password" required placeholder="Masukkan kata sandi" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-pmii-blue text-sm">
+                </div>
+                <button id="login-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-pmii-blue hover:bg-pmii-light text-white font-bold text-sm shadow-lg transition-all">
+                    Masuk sebagai Anggota
+                </button>
+            </form>
+
+            <div id="login-hint-box" class="mt-6 pt-4 border-t border-slate-100 text-[11px] text-slate-500 text-center">
+                Gunakan username & kata sandi yang dibuat oleh Admin Komisariat.
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Login Anggota & Admin -->
+    <div id="login-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeLoginModal()" class="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors" aria-label="Tutup">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="mb-6 text-center">
+                <div class="w-12 h-12 rounded-2xl bg-pmii-blue text-pmii-yellow flex items-center justify-center mx-auto mb-3 shadow-md">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-heading font-bold text-2xl text-slate-900">Portal Anggota</h3>
+                <p class="text-sm text-slate-500 mt-1">Masuk menggunakan Username & Sandi yang diberikan oleh Admin Komisariat.</p>
+            </div>
+
+            <div id="login-error" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex items-center gap-2">
+                <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                <span>Username atau kata sandi salah.</span>
+            </div>
+
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Username</label>
+                    <input id="login-username" type="text" required placeholder="Masukkan username" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-pmii-blue text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kata Sandi</label>
+                    <input id="login-password" type="password" required placeholder="Masukkan kata sandi" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-pmii-blue text-sm">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-pmii-blue hover:bg-pmii-light text-white font-bold text-sm shadow-lg transition-all">
+                    Masuk ke Dashboard
+                </button>
+            </form>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 text-[11px] text-slate-500 text-center">
+                Akses Demo Admin: <span class="font-semibold text-slate-700">admin</span> / <span class="font-semibold text-slate-700">admin123</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Dashboard Admin (Kelola Data Angkatan 2018-2026) -->
+    <div id="admin-dashboard-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-2 sm:p-6 bg-slate-900/90 backdrop-blur-md">
+        <div class="bg-slate-50 rounded-3xl w-full max-w-6xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden border border-white/20">
+            <!-- Header Admin -->
+            <div class="bg-pmii-blue text-white px-6 py-4 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-pmii-yellow text-pmii-blue flex items-center justify-center font-bold">
+                        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-bold text-lg leading-tight">Dashboard Admin Komisariat</h3>
+                        <p class="text-xs text-blue-200">Kelola Data Anggota & Kustomisasi Tampilan Website</p>
+                    </div>
+                </div>
+                <button onclick="logout()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-red-500/80 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    Keluar
+                </button>
+            </div>
+
+            <!-- Menu Navigasi Dashboard Admin -->
+            <div class="bg-white border-b border-slate-200 px-4 sm:px-6 flex gap-2 shrink-0">
+                <button id="admin-tab-members" onclick="switchAdminSection('members')" class="py-3.5 px-4 text-xs sm:text-sm font-bold border-b-2 border-pmii-blue text-pmii-blue flex items-center gap-2 transition-all">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                    Data Anggota (2018–2026)
+                </button>
+                <button id="admin-tab-settings" onclick="switchAdminSection('settings')" class="py-3.5 px-4 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition-all">
+                    <i data-lucide="palette" class="w-4 h-4"></i>
+                    Edit Website (Logo, Warna & Teks)
+                </button>
+            </div>
+
+            <!-- Body Admin -->
+            <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+                <!-- SECTION 1: DATA ANGGOTA -->
+                <div id="admin-section-members" class="space-y-6">
+                    <!-- Navigasi Tab Angkatan 2018 - 2026 -->
+                    <div>
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2.5">Pilih Data Angkatan (2018 – 2026)</p>
+                        <div id="angkatan-tabs" class="flex flex-wrap gap-2">
+                            <!-- Diisi otomatis oleh JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Grid Form Tambah & Tabel Data -->
+                    <div class="grid lg:grid-cols-12 gap-6">
+                        <!-- Form Tambah Anggota -->
+                        <div class="lg:col-span-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm h-fit">
+                            <h4 class="font-heading font-bold text-base text-slate-900 mb-1 flex items-center gap-2">
+                                <i data-lucide="user-plus" class="w-4 h-4 text-pmii-blue"></i>
+                                Tambah Data Angkatan <span id="form-angkatan-label" class="text-pmii-blue">2018</span>
+                            </h4>
+                            <p class="text-xs text-slate-500 mb-4">Username & sandi hanya dapat dilihat oleh admin.</p>
+
+                            <form id="add-member-form" onsubmit="handleAddMember(event)" class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap</label>
+                                    <input id="m-nama" type="text" required placeholder="Nama kader" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-pmii-blue focus:outline-none">
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">NIM</label>
+                                        <input id="m-nim" type="text" required placeholder="NIM" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-pmii-blue focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Rayon / Prodi</label>
+                                        <select id="m-rayon" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-pmii-blue focus:outline-none">
+                                            <option value="Saintek">Rayon Saintek</option>
+                                            <option value="Ekonomi & Bisnis">Rayon FEB</option>
+                                            <option value="KOPRI">KOPRI</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">No. WhatsApp</label>
+                                    <input id="m-wa" type="tel" required placeholder="08xxxxxxxxxx" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-pmii-blue focus:outline-none">
+                                </div>
+                                <div class="pt-2 border-t border-slate-100">
+                                    <p class="text-[11px] font-bold text-pmii-blue uppercase mb-2">Kredensial Login Anggota (Privat)</p>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1">Username</label>
+                                            <input id="m-username" type="text" required placeholder="user.pmii" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-pmii-blue focus:outline-none">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1">Kata Sandi</label>
+                                            <input id="m-password" type="text" required placeholder="sandi123" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-pmii-blue focus:outline-none">
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="w-full py-2.5 rounded-xl bg-pmii-blue hover:bg-pmii-light text-white font-bold text-sm shadow transition-all mt-2">
+                                    Simpan ke Angkatan <span id="btn-angkatan-label">2018</span>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Tabel Data Anggota -->
+                        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                                <div>
+                                    <h4 class="font-heading font-bold text-base text-slate-900">
+                                        Data Anggota Angkatan <span id="table-angkatan-label" class="text-pmii-blue">2018</span>
+                                    </h4>
+                                    <p class="text-xs text-slate-500">Hanya Admin yang dapat melihat kolom Username & Sandi.</p>
+                                </div>
+                                <span id="member-count-badge" class="px-3 py-1 rounded-full bg-blue-50 text-pmii-blue text-xs font-bold">0 Anggota</span>
+                            </div>
+                            <div class="overflow-x-auto flex-1">
+                                <table class="w-full text-left border-collapse text-sm">
+                                    <thead>
+                                        <tr class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                                            <th class="px-4 py-3 font-semibold">Nama & NIM</th>
+                                            <th class="px-4 py-3 font-semibold">Rayon</th>
+                                            <th class="px-4 py-3 font-semibold">No. WA</th>
+                                            <th class="px-4 py-3 font-semibold text-pmii-blue">Username</th>
+                                            <th class="px-4 py-3 font-semibold text-pmii-blue">Kata Sandi</th>
+                                            <th class="px-4 py-3 font-semibold text-right">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="members-table-body" class="divide-y divide-slate-100">
+                                        <!-- Diisi otomatis oleh JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 2: PENGATURAN TAMPILAN WEBSITE (CMS) -->
+                <div id="admin-section-settings" class="hidden">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-100">
+                            <div>
+                                <h4 class="font-heading font-bold text-lg text-slate-900">Editor Tampilan Website</h4>
+                                <p class="text-xs text-slate-500">Ubah logo, warna tema, teks utama, statistik, dan kontak sekretariat secara langsung.</p>
+                            </div>
+                            <span id="save-settings-toast" class="hidden px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+                                ✓ Perubahan berhasil diterapkan!
+                            </span>
+                        </div>
+
+                        <form id="site-settings-form" onsubmit="handleSaveSiteSettings(event)" class="grid md:grid-cols-2 gap-6">
+                            <!-- Kolom Kiri: Logo & Warna -->
+                            <div class="space-y-4">
+                                <h5 class="text-xs font-bold text-pmii-blue uppercase tracking-wider">1. Identitas, Logo & Warna</h5>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">URL Gambar Logo (kosongkan untuk logo bintang bawaan)</label>
+                                    <input id="cfg-logo-url" type="url" placeholder="https://contoh.com/logo-pmii.png" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-pmii-blue focus:outline-none">
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Warna Utama (Biru)</label>
+                                        <input id="cfg-color-primary" type="color" value="#002B7F" class="w-full h-10 p-1 rounded-xl border border-slate-300 cursor-pointer">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Warna Aksen (Kuning)</label>
+                                        <input id="cfg-color-accent" type="color" value="#FFD100" class="w-full h-10 p-1 rounded-xl border border-slate-300 cursor-pointer">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Brand</label>
+                                        <input id="cfg-brand-title" type="text" value="PMII UNIBA" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-pmii-blue focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Sub-Judul</label>
+                                        <input id="cfg-brand-subtitle" type="text" value="Komisariat Madura" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-pmii-blue focus:outline-none">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Stat Kader</label>
+                                        <input id="cfg-stat-1" type="text" value="250+" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Stat Rayon</label>
+                                        <input id="cfg-stat-2" type="text" value="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Stat Agenda</label>
+                                        <input id="cfg-stat-3" type="text" value="15+" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Kolom Kanan: Teks Hero & Kontak -->
+                            <div class="space-y-4">
+                                <h5 class="text-xs font-bold text-pmii-blue uppercase tracking-wider">2. Teks Utama & Kontak</h5>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tagline Atas Hero</label>
+                                    <input id="cfg-hero-tagline" type="text" value="Dzikir, Fikir, Amal Sholeh" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Judul Utama Hero</label>
+                                    <input id="cfg-hero-title" type="text" value="Tangan Terkepal dan Maju Ke Muka!" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Deskripsi Hero</label>
+                                    <textarea id="cfg-hero-desc" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">Selamat datang di website resmi Pengurus Komisariat Pergerakan Mahasiswa Islam Indonesia (PMII) Universitas Bahaudin Mudhary (UNIBA) Madura, Cabang Sumenep.</textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat Sekretariat</label>
+                                    <input id="cfg-footer-address" type="text" value="Sekitar Kampus UNIBA Madura, Jl. Raya Lenteng, Batuan, Kabupaten Sumenep, Jawa Timur" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Email Resmi</label>
+                                    <input id="cfg-footer-email" type="email" value="pmii.unibamadura@gmail.com" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                                </div>
+                            </div>
+
+                            <div class="md:col-span-2 pt-2 flex justify-end gap-3">
+                                <button type="button" onclick="resetSiteSettings()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-colors">
+                                    Reset Bawaan
+                                </button>
+                                <button type="submit" class="px-6 py-2.5 rounded-xl bg-pmii-blue hover:bg-pmii-light text-white font-bold text-sm shadow-lg transition-all">
+                                    Simpan & Terapkan ke Website
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Dashboard Pribadi Anggota -->
+    <div id="member-dashboard-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-slate-900/85 backdrop-blur-md">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl">
+            <div class="bg-pmii-blue text-white p-6 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-pmii-yellow text-pmii-blue flex items-center justify-center font-heading font-extrabold text-xl">
+                        <i data-lucide="user-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] text-pmii-yellow font-semibold uppercase tracking-wider">Kartu Digital Kader</p>
+                        <h3 id="profile-nama" class="font-heading font-bold text-xl leading-tight">Nama Anggota</h3>
+                    </div>
+                </div>
+                <button onclick="logout()" class="p-2 rounded-xl bg-white/10 hover:bg-red-500/80 text-white transition-colors" title="Keluar">
+                    <i data-lucide="log-out" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                        <p class="text-[11px] text-slate-500 font-medium">NIM</p>
+                        <p id="profile-nim" class="font-bold text-slate-900 text-sm mt-0.5">-</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                        <p class="text-[11px] text-slate-500 font-medium">Angkatan</p>
+                        <p id="profile-angkatan" class="font-bold text-pmii-blue text-sm mt-0.5">-</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                        <p class="text-[11px] text-slate-500 font-medium">Rayon Naungan</p>
+                        <p id="profile-rayon" class="font-bold text-slate-900 text-sm mt-0.5">-</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                        <p class="text-[11px] text-slate-500 font-medium">No. WhatsApp</p>
+                        <p id="profile-wa" class="font-bold text-slate-900 text-sm mt-0.5">-</p>
+                    </div>
+                </div>
+                <div class="p-4 rounded-2xl bg-blue-50 border border-blue-100 text-xs text-pmii-blue flex items-start gap-2.5">
+                    <i data-lucide="lock" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                    <p>Anda masuk sebagai <b>Anggota</b>. Data anggota lain serta daftar username dan kata sandi bersifat rahasia dan hanya dapat diakses oleh Admin Komisariat.</p>
+                </div>
+                <button onclick="logout()" class="w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-colors">
+                    Keluar dari Portal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Interactivity -->
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Tutup mobile menu saat link diklik
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // ==========================================
+        // SISTEM ANGGOTA, ANGKATAN 2018-2026 & LOGIN
+        // ==========================================
+        const YEARS = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+        let currentYear = 2018;
+        let currentLoginRole = 'anggota';
+
+        // Data awal (in-memory). Hanya admin yang bisa melihat username & password di dashboard admin.
+        let membersData = [
+            { id: 1, year: 2022, nama: 'Ahmad Fauzi', nim: '220101001', rayon: 'Saintek', wa: '081234567890', username: 'fauzi22', password: 'pmii2022' },
+            { id: 2, year: 2023, nama: 'Siti Aisyah', nim: '230201015', rayon: 'KOPRI', wa: '085234567891', username: 'aisyah23', password: 'pmii2023' }
+        ];
+
+        const loginModal = document.getElementById('login-modal');
+        const loginError = document.getElementById('login-error');
+        const loginErrorText = document.getElementById('login-error-text');
+        const adminModal = document.getElementById('admin-dashboard-modal');
+        const memberModal = document.getElementById('member-dashboard-modal');
+
+        function setLoginRole(role) {
+            currentLoginRole = role;
+            const btnAnggota = document.getElementById('role-btn-anggota');
+            const btnAdmin = document.getElementById('role-btn-admin');
+            const usernameLabel = document.getElementById('login-username-label');
+            const usernameInput = document.getElementById('login-username');
+            const submitBtn = document.getElementById('login-submit-btn');
+            const hintBox = document.getElementById('login-hint-box');
+
+            loginError.classList.add('hidden');
+
+            if (role === 'admin') {
+                btnAdmin.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition-all bg-white text-pmii-blue shadow-sm flex items-center justify-center gap-1.5';
+                btnAnggota.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5';
+                usernameLabel.textContent = 'Username Admin';
+                usernameInput.placeholder = 'Masukkan username admin';
+                submitBtn.textContent = 'Masuk sebagai Admin';
+                hintBox.innerHTML = 'Akses Demo Admin: <span class="font-semibold text-slate-700">admin</span> / <span class="font-semibold text-slate-700">admin123</span>';
+            } else {
+                btnAnggota.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition-all bg-white text-pmii-blue shadow-sm flex items-center justify-center gap-1.5';
+                btnAdmin.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5';
+                usernameLabel.textContent = 'Username Anggota';
+                usernameInput.placeholder = 'Masukkan username anggota';
+                submitBtn.textContent = 'Masuk sebagai Anggota';
+                hintBox.innerHTML = 'Gunakan username & kata sandi yang dibuat oleh Admin Komisariat.';
+            }
+        }
+
+        function openLoginModal(role = 'anggota') {
+            setLoginRole(role);
+            loginModal.classList.remove('hidden');
+            loginModal.classList.add('flex');
+            loginError.classList.add('hidden');
+            document.getElementById('login-form').reset();
+            mobileMenu.classList.add('hidden');
+            lucide.createIcons();
+        }
+
+        function closeLoginModal() {
+            loginModal.classList.add('hidden');
+            loginModal.classList.remove('flex');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('login-username').value.trim();
+            const p = document.getElementById('login-password').value.trim();
+
+            if (currentLoginRole === 'admin') {
+                if (u === 'admin' && p === 'admin123') {
+                    closeLoginModal();
+                    openAdminDashboard();
+                    return;
+                }
+                loginErrorText.textContent = 'Username atau kata sandi Admin salah.';
+                loginError.classList.remove('hidden');
+                return;
+            }
+
+            // Login sebagai Anggota
+            const found = membersData.find(m => m.username === u && m.password === p);
+            if (found) {
+                closeLoginModal();
+                openMemberDashboard(found);
+                return;
+            }
+
+            loginErrorText.textContent = 'Username atau kata sandi Anggota tidak ditemukan.';
+            loginError.classList.remove('hidden');
+        }
+
+        function openAdminDashboard() {
+            adminModal.classList.remove('hidden');
+            adminModal.classList.add('flex');
+            renderAngkatanTabs();
+            renderMembersTable();
+            lucide.createIcons();
+        }
+
+        function openMemberDashboard(member) {
+            document.getElementById('profile-nama').textContent = member.nama;
+            document.getElementById('profile-nim').textContent = member.nim;
+            document.getElementById('profile-angkatan').textContent = 'Angkatan ' + member.year;
+            document.getElementById('profile-rayon').textContent = 'Rayon ' + member.rayon;
+            document.getElementById('profile-wa').textContent = member.wa;
+            memberModal.classList.remove('hidden');
+            memberModal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function logout() {
+            adminModal.classList.add('hidden');
+            adminModal.classList.remove('flex');
+            memberModal.classList.add('hidden');
+            memberModal.classList.remove('flex');
+        }
+
+        function renderAngkatanTabs() {
+            const container = document.getElementById('angkatan-tabs');
+            container.innerHTML = YEARS.map(year => {
+                const count = membersData.filter(m => m.year === year).length;
+                const activeClass = year === currentYear
+                    ? 'bg-pmii-blue text-pmii-yellow shadow-md border-pmii-blue'
+                    : 'bg-white text-slate-700 hover:bg-blue-50 border-slate-200';
+                return `
+                    <button onclick="selectYear(${year})" class="px-3.5 py-2 rounded-xl border text-xs font-bold transition-all flex items-center gap-1.5 ${activeClass}">
+                        <span>${year}</span>
+                        <span class="px-1.5 py-0.5 rounded-md text-[10px] ${year === currentYear ? 'bg-pmii-yellow/20 text-pmii-yellow' : 'bg-slate-100 text-slate-500'}">${count}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectYear(year) {
+            currentYear = year;
+            document.getElementById('form-angkatan-label').textContent = year;
+            document.getElementById('btn-angkatan-label').textContent = year;
+            document.getElementById('table-angkatan-label').textContent = year;
+            renderAngkatanTabs();
+            renderMembersTable();
+        }
+
+        function renderMembersTable() {
+            const tbody = document.getElementById('members-table-body');
+            const filtered = membersData.filter(m => m.year === currentYear);
+            document.getElementById('member-count-badge').textContent = `${filtered.length} Anggota`;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="px-4 py-10 text-center text-slate-400 text-sm">
+                            Belum ada data anggota untuk Angkatan ${currentYear}. Silakan isi formulir di samping.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(m => `
+                <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="px-4 py-3">
+                        <div class="font-bold text-slate-900">${m.nama}</div>
+                        <div class="text-xs text-slate-500">${m.nim}</div>
+                    </td>
+                    <td class="px-4 py-3 text-slate-700">${m.rayon}</td>
+                    <td class="px-4 py-3 text-slate-600 text-xs">${m.wa}</td>
+                    <td class="px-4 py-3 font-mono text-xs font-semibold text-pmii-blue">${m.username}</td>
+                    <td class="px-4 py-3 font-mono text-xs text-slate-700 bg-yellow-50/50">${m.password}</td>
+                    <td class="px-4 py-3 text-right">
+                        <button onclick="deleteMember(${m.id})" class="p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors" title="Hapus Data">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function handleAddMember(e) {
+            e.preventDefault();
+            const newMember = {
+                id: Date.now(),
+                year: currentYear,
+                nama: document.getElementById('m-nama').value.trim(),
+                nim: document.getElementById('m-nim').value.trim(),
+                rayon: document.getElementById('m-rayon').value,
+                wa: document.getElementById('m-wa').value.trim(),
+                username: document.getElementById('m-username').value.trim(),
+                password: document.getElementById('m-password').value.trim()
+            };
+            membersData.push(newMember);
+            document.getElementById('add-member-form').reset();
+            renderAngkatanTabs();
+            renderMembersTable();
+        }
+
+        function deleteMember(id) {
+            membersData = membersData.filter(m => m.id !== id);
+            renderAngkatanTabs();
+            renderMembersTable();
+        }
+
+        // ==========================================
+        // PENGATURAN TAMPILAN WEBSITE (CMS ADMIN)
+        // ==========================================
+        const DEFAULT_SITE_CONFIG = {
+            logoUrl: '',
+            primaryColor: '#002B7F',
+            accentColor: '#FFD100',
+            brandTitle: 'PMII UNIBA',
+            brandSubtitle: 'Komisariat Madura',
+            heroTagline: 'Dzikir, Fikir, Amal Sholeh',
+            heroTitle: 'Tangan Terkepal dan Maju Ke Muka!',
+            heroDesc: 'Selamat datang di website resmi Pengurus Komisariat Pergerakan Mahasiswa Islam Indonesia (PMII) Universitas Bahaudin Mudhary (UNIBA) Madura, Cabang Sumenep.',
+            stat1: '250+',
+            stat2: '3',
+            stat3: '15+',
+            footerAddress: 'Sekitar Kampus UNIBA Madura, Jl. Raya Lenteng, Batuan, Kabupaten Sumenep, Jawa Timur',
+            footerEmail: 'pmii.unibamadura@gmail.com'
+        };
+
+        let siteConfig = { ...DEFAULT_SITE_CONFIG };
+
+        function switchAdminSection(section) {
+            const membersSec = document.getElementById('admin-section-members');
+            const settingsSec = document.getElementById('admin-section-settings');
+            const tabMembers = document.getElementById('admin-tab-members');
+            const tabSettings = document.getElementById('admin-tab-settings');
+
+            if (section === 'settings') {
+                membersSec.classList.add('hidden');
+                settingsSec.classList.remove('hidden');
+                tabSettings.className = 'py-3.5 px-4 text-xs sm:text-sm font-bold border-b-2 border-pmii-blue text-pmii-blue flex items-center gap-2 transition-all';
+                tabMembers.className = 'py-3.5 px-4 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition-all';
+            } else {
+                settingsSec.classList.add('hidden');
+                membersSec.classList.remove('hidden');
+                tabMembers.className = 'py-3.5 px-4 text-xs sm:text-sm font-bold border-b-2 border-pmii-blue text-pmii-blue flex items-center gap-2 transition-all';
+                tabSettings.className = 'py-3.5 px-4 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition-all';
+            }
+            lucide.createIcons();
+        }
+
+        function applySiteConfig(cfg) {
+            // Terapkan warna tema secara dinamis melalui Tailwind config runtime & style override
+            tailwind.config.theme.extend.colors.pmii.blue = cfg.primaryColor;
+            tailwind.config.theme.extend.colors.pmii.yellow = cfg.accentColor;
+
+            let dynamicStyle = document.getElementById('admin-dynamic-theme');
+            if (!dynamicStyle) {
+                dynamicStyle = document.createElement('style');
+                dynamicStyle.id = 'admin-dynamic-theme';
+                document.head.appendChild(dynamicStyle);
+            }
+            dynamicStyle.textContent = `
+                .hero-pattern { background-color: ${cfg.primaryColor} !important; }
+                .bg-pmii-blue { background-color: ${cfg.primaryColor} !important; }
+                .text-pmii-blue { color: ${cfg.primaryColor} !important; }
+                .border-pmii-blue { border-color: ${cfg.primaryColor} !important; }
+                .bg-pmii-yellow { background-color: ${cfg.accentColor} !important; }
+                .text-pmii-yellow { color: ${cfg.accentColor} !important; }
+                .border-pmii-yellow { border-color: ${cfg.accentColor} !important; }
+            `;
+
+            // Logo
+            const logoSvg = document.getElementById('site-logo-svg');
+            const logoImg = document.getElementById('site-logo-img');
+            if (cfg.logoUrl) {
+                logoImg.src = cfg.logoUrl;
+                logoImg.classList.remove('hidden');
+                logoSvg.classList.add('hidden');
+            } else {
+                logoImg.classList.add('hidden');
+                logoSvg.classList.remove('hidden');
+            }
+
+            // Teks
+            document.getElementById('site-brand-title').textContent = cfg.brandTitle;
+            document.getElementById('site-brand-subtitle').textContent = cfg.brandSubtitle;
+            document.getElementById('site-hero-tagline').textContent = cfg.heroTagline;
+            document.getElementById('site-hero-title').textContent = cfg.heroTitle;
+            document.getElementById('site-hero-desc').textContent = cfg.heroDesc;
+            document.getElementById('site-stat-1').textContent = cfg.stat1;
+            document.getElementById('site-stat-2').textContent = cfg.stat2;
+            document.getElementById('site-stat-3').textContent = cfg.stat3;
+            document.getElementById('site-footer-address').textContent = cfg.footerAddress;
+            document.getElementById('site-footer-email').textContent = cfg.footerEmail;
+        }
+
+        function handleSaveSiteSettings(e) {
+            e.preventDefault();
+            siteConfig = {
+                logoUrl: document.getElementById('cfg-logo-url').value.trim(),
+                primaryColor: document.getElementById('cfg-color-primary').value,
+                accentColor: document.getElementById('cfg-color-accent').value,
+                brandTitle: document.getElementById('cfg-brand-title').value.trim(),
+                brandSubtitle: document.getElementById('cfg-brand-subtitle').value.trim(),
+                heroTagline: document.getElementById('cfg-hero-tagline').value.trim(),
+                heroTitle: document.getElementById('cfg-hero-title').value.trim(),
+                heroDesc: document.getElementById('cfg-hero-desc').value.trim(),
+                stat1: document.getElementById('cfg-stat-1').value.trim(),
+                stat2: document.getElementById('cfg-stat-2').value.trim(),
+                stat3: document.getElementById('cfg-stat-3').value.trim(),
+                footerAddress: document.getElementById('cfg-footer-address').value.trim(),
+                footerEmail: document.getElementById('cfg-footer-email').value.trim()
+            };
+            applySiteConfig(siteConfig);
+
+            const toast = document.getElementById('save-settings-toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        function resetSiteSettings() {
+            siteConfig = { ...DEFAULT_SITE_CONFIG };
+            document.getElementById('cfg-logo-url').value = siteConfig.logoUrl;
+            document.getElementById('cfg-color-primary').value = siteConfig.primaryColor;
+            document.getElementById('cfg-color-accent').value = siteConfig.accentColor;
+            document.getElementById('cfg-brand-title').value = siteConfig.brandTitle;
+            document.getElementById('cfg-brand-subtitle').value = siteConfig.brandSubtitle;
+            document.getElementById('cfg-hero-tagline').value = siteConfig.heroTagline;
+            document.getElementById('cfg-hero-title').value = siteConfig.heroTitle;
+            document.getElementById('cfg-hero-desc').value = siteConfig.heroDesc;
+            document.getElementById('cfg-stat-1').value = siteConfig.stat1;
+            document.getElementById('cfg-stat-2').value = siteConfig.stat2;
+            document.getElementById('cfg-stat-3').value = siteConfig.stat3;
+            document.getElementById('cfg-footer-address').value = siteConfig.footerAddress;
+            document.getElementById('cfg-footer-email').value = siteConfig.footerEmail;
+            applySiteConfig(siteConfig);
+        }
+    </script>
+</body>
+</html>
