@@ -4,12 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PMII Komisariat UNIBA Madura - Pergerakan Mahasiswa Islam Indonesia</title>
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/dbbvwlmw/image/upload/f_png,q_auto/apple-touch-icon?v=2">
+<link rel="apple-touch-icon" href="https://res.cloudinary.com/dbbvwlmw/image/upload/f_png,q_auto/apple-touch-icon?v=2">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
@@ -41,8 +44,39 @@
             background-size: 28px 28px;
         }
     </style>
+
+<style id="pmii-motion-enhancement">
+  :root{scroll-padding-top:88px}
+  body{overflow-x:hidden}
+  #scroll-progress{position:fixed;inset:0 auto auto 0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,#ffd100,#fff2a6,#ffd100);box-shadow:0 0 14px #ffd100aa}
+  .hero-pattern{isolation:isolate;background-image:radial-gradient(rgba(255,209,0,.16) 1px,transparent 1px),linear-gradient(135deg,rgba(0,12,48,.18),transparent 60%);background-size:28px 28px,100% 100%}
+  .hero-pattern:before,.hero-pattern:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(255,209,0,.16);border-radius:50%;pointer-events:none;animation:orbit 24s linear infinite}
+  .hero-pattern:before{width:520px;height:520px;right:-180px;top:5%;box-shadow:0 0 0 34px rgba(255,255,255,.018),0 0 0 70px rgba(255,255,255,.014)}
+  .hero-pattern:after{width:280px;height:280px;left:-130px;bottom:-110px;animation-direction:reverse}
+  @keyframes orbit{to{transform:rotate(360deg)}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  @keyframes glow{0%,100%{box-shadow:0 18px 55px rgba(0,0,0,.18)}50%{box-shadow:0 22px 70px rgba(255,209,0,.18)}}
+  @keyframes shine{0%{transform:translateX(-140%) skewX(-18deg)}100%{transform:translateX(240%) skewX(-18deg)}}
+  .hero-pattern .lg\:col-span-5>div{animation:floaty 7s ease-in-out infinite,glow 5s ease-in-out infinite;position:relative;overflow:hidden}
+  .hero-pattern .lg\:col-span-5>div:after{content:"";position:absolute;top:0;bottom:0;width:35%;left:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);animation:shine 7s ease-in-out infinite;pointer-events:none}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}
+  .reveal.is-visible{opacity:1;transform:translateY(0)}
+  .reveal-delay-1{transition-delay:.10s}.reveal-delay-2{transition-delay:.20s}.reveal-delay-3{transition-delay:.30s}
+  .motion-card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+  .motion-card:hover{transform:translateY(-8px);box-shadow:0 22px 50px rgba(0,35,100,.12)}
+  .motion-card img{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+  .motion-card:hover img{transform:scale(1.055)}
+  nav a{position:relative}nav .hidden.md\:flex a:not([href="#beranda"]):after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:2px;background:#ffd100;transition:right .25s}nav .hidden.md\:flex a:hover:after{right:0}
+  button,a{-webkit-tap-highlight-color:transparent}
+  button:focus-visible,a:focus-visible{outline:3px solid #ffd100;outline-offset:3px}
+  #back-to-top{position:fixed;right:22px;bottom:22px;z-index:45;width:44px;height:44px;border-radius:15px;background:#ffd100;color:#002b7f;display:grid;place-items:center;box-shadow:0 8px 24px #001a4e33;opacity:0;pointer-events:none;transform:translateY(12px);transition:.3s}
+  #back-to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style>
+
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-pmii-yellow selection:text-pmii-blue">
+    <div id="scroll-progress" aria-hidden="true"></div>
 
     <!-- Navbar -->
     <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-pmii-blue/95 backdrop-blur-md border-b border-white/10">
@@ -50,12 +84,8 @@
             <div class="flex items-center justify-between h-20">
                 <!-- Logo & Brand -->
                 <a href="#beranda" class="flex items-center gap-3 group">
-                    <div id="site-logo-box" class="w-11 h-11 rounded-xl bg-pmii-yellow flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform overflow-hidden">
-                        <!-- Simple Geometric Emblem representing PMII Star/Shield -->
-                        <svg id="site-logo-svg" class="w-7 h-7 text-pmii-blue" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 2L14.8 8.5L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.5L12 2Z"/>
-                        </svg>
-                        <img id="site-logo-img" src="" alt="Logo" class="hidden w-full h-full object-cover">
+                    <div id="site-logo-box" class="w-14 h-14 shrink-0 rounded-xl bg-pmii-yellow flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform overflow-hidden">
+                        <img id="site-logo-img" src="https://res.cloudinary.com/dbbvwlmw/image/upload/f_auto,q_auto/apple-touch-icon" alt="Logo PMII Komisariat UNIBA Madura" width="512" height="512" class="w-full h-full object-cover">
                     </div>
                     <div class="flex flex-col">
                         <span id="site-brand-title" class="font-heading font-extrabold text-white text-lg leading-tight tracking-wide">PMII <span class="text-pmii-yellow">UNIBA</span></span>
@@ -67,7 +97,7 @@
                 <div class="hidden md:flex items-center space-x-8">
                     <a href="#beranda" class="text-sm font-medium text-white hover:text-pmii-yellow transition-colors">Beranda</a>
                     <a href="#tentang" class="text-sm font-medium text-blue-100 hover:text-pmii-yellow transition-colors">Tentang Kami</a>
-                    <a href="#rayon" class="text-sm font-medium text-blue-100 hover:text-pmii-yellow transition-colors">Rayon</a>
+                    <a href="#struktur" class="text-sm font-medium text-blue-100 hover:text-pmii-yellow transition-colors">Struktur Pengurus</a>
                     <a href="#kegiatan" class="text-sm font-medium text-blue-100 hover:text-pmii-yellow transition-colors">Berita & Agenda</a>
                     <button onclick="openLoginModal('anggota')" class="px-5 py-2.5 rounded-full bg-pmii-yellow hover:bg-pmii-yellowHover text-pmii-blue font-bold text-sm shadow-lg shadow-yellow-500/20 transition-all hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center gap-2">
                         <i data-lucide="log-in" class="w-4 h-4"></i>
@@ -88,7 +118,7 @@
         <div id="mobile-menu" class="hidden md:hidden bg-pmii-dark border-t border-white/10 px-4 pt-2 pb-6 space-y-2">
             <a href="#beranda" class="block px-3 py-2.5 rounded-lg text-white hover:bg-white/10 font-medium">Beranda</a>
             <a href="#tentang" class="block px-3 py-2.5 rounded-lg text-blue-100 hover:bg-white/10 font-medium">Tentang Kami</a>
-            <a href="#rayon" class="block px-3 py-2.5 rounded-lg text-blue-100 hover:bg-white/10 font-medium">Rayon</a>
+            <a href="#struktur" class="block px-3 py-2.5 rounded-lg text-blue-100 hover:bg-white/10 font-medium">Struktur Pengurus</a>
             <a href="#kegiatan" class="block px-3 py-2.5 rounded-lg text-blue-100 hover:bg-white/10 font-medium">Berita & Agenda</a>
             <button onclick="openLoginModal('anggota')" class="w-full mt-2 px-5 py-3 rounded-xl bg-pmii-yellow text-pmii-blue font-bold text-center shadow-md flex items-center justify-center gap-2">
                 <i data-lucide="log-in" class="w-4 h-4"></i>
@@ -96,8 +126,7 @@
             </button>
         </div>
     </nav>
-
-    <!-- Hero Section -->
+ <!-- Hero Section -->
     <section id="beranda" class="hero-pattern relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
         <!-- Decorative Glowing Orbs -->
         <div class="absolute top-20 right-0 w-96 h-96 bg-pmii-yellow/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -129,38 +158,89 @@
                     </div>
                 </div>
 
-                <!-- Right Highlight Card -->
-                <div class="lg:col-span-5">
-                    <div class="relative rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 p-6 sm:p-8 shadow-2xl">
-                        <div class="aspect-[4/3] rounded-2xl overflow-hidden mb-6 bg-pmii-dark relative">
-                            <img src="https://placehold.co/800x600/001A4E/FFD100?text=PMII+UNIBA+MADURA" 
-                                 alt="Kegiatan Kader PMII UNIBA Madura" 
-                                 class="w-full h-full object-cover"
-                                 onerror="this.src='https://placehold.co/800x600/002B7F/FFFFFF?text=Dokumentasi+PMII'">
-                            <div class="absolute bottom-3 left-3 right-3 bg-pmii-dark/80 backdrop-blur-sm rounded-xl p-3 border border-white/10">
-                                <p class="text-xs text-pmii-yellow font-semibold">MASA PENERIMAAN ANGGOTA BARU</p>
-                                <p class="text-sm text-white font-medium">Terbuka untuk seluruh mahasiswa aktif UNIBA Madura</p>
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-3 gap-4 text-center">
-                            <div class="p-3 rounded-xl bg-white/5 border border-white/10">
-                                <p id="site-stat-1" class="font-heading font-bold text-2xl text-pmii-yellow">250+</p>
-                                <p class="text-[11px] text-blue-100 mt-0.5">Kader Aktif</p>
-                            </div>
-                            <div class="p-3 rounded-xl bg-white/5 border border-white/10">
-                                <p id="site-stat-2" class="font-heading font-bold text-2xl text-pmii-yellow">3</p>
-                                <p class="text-[11px] text-blue-100 mt-0.5">Rayon Naungan</p>
-                            </div>
-                            <div class="p-3 rounded-xl bg-white/5 border border-white/10">
-                                <p id="site-stat-3" class="font-heading font-bold text-2xl text-pmii-yellow">15+</p>
-                                <p class="text-[11px] text-blue-100 mt-0.5">Agenda/Tahun</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                
+
+<!-- Right Highlight Card -->
+<div class="lg:col-span-5">
+    <div class="relative rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 p-6 sm:p-8 shadow-2xl flex flex-col items-center gap-6 overflow-hidden">
+
+        <div class="absolute inset-0 pointer-events-none bg-gradient-to-br from-blue-500/20 via-transparent to-yellow-400/20"></div>
+
+        <!-- LOGO PMII -->
+        <div class="relative w-full aspect-[4/3] flex items-center justify-center overflow-hidden rounded-2xl bg-pmii-dark/40">
+            <div class="absolute w-64 h-64 rounded-full bg-pmii-yellow/10 blur-3xl animate-pulse"></div>
+
+            <img
+                src="https://res.cloudinary.com/dbbvwlmw/image/upload/f_auto,q_auto/apple-touch-icon"
+                alt="Logo PMII Komisariat UNIBA Madura"
+                class="relative z-10 w-48 h-48 sm:w-60 sm:h-60 object-contain animate-[pmiiLogoIn_1.5s_ease-out_both] drop-shadow-[0_0_25px_rgba(255,209,0,0.35)]"
+            />
+
+            <div class="absolute inset-0 pointer-events-none overflow-hidden">
+                <div class="absolute top-0 -left-1/2 w-1/3 h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12 animate-[pmiiShine_4s_ease-in-out_infinite]"></div>
+            </div>
+        </div>
+
+        <!-- STATISTIK -->
+        <div class="relative z-10 grid grid-cols-3 gap-3 sm:gap-4 text-center w-full">
+            <div class="p-3 rounded-xl bg-white/5 border border-white/10 min-w-0">
+                <p id="site-stat-1" class="font-heading font-bold text-2xl text-pmii-yellow">250+</p>
+                <p class="text-[11px] text-blue-100 mt-1">Kader Aktif</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-white/5 border border-white/10 min-w-0">
+                <p id="site-stat-2" class="font-heading font-bold text-2xl text-pmii-yellow">0</p>
+                <p class="text-[11px] text-blue-100 mt-1">Pengurus</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-white/5 border border-white/10 min-w-0">
+                <p id="site-stat-3" class="font-heading font-bold text-2xl text-pmii-yellow">15+</p>
+                <p class="text-[11px] text-blue-100 mt-1">Agenda/Tahun</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+@keyframes pmiiLogoIn {
+    from { opacity: 0; transform: scale(.65) rotate(-8deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes pmiiShine {
+    0%, 35% { left: -50%; }
+    75%, 100% { left: 130%; }
+}
+</style>
+
             </div>
         </div>
     </section>
+
+<!-- BERITA TERBARU -->
+<section id="berita" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-pmii-blue font-bold text-sm uppercase tracking-widest">
+                Informasi dan Kabar Terkini
+            </span>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4">
+                Berita Terbaru
+            </h2>
+            <p class="text-slate-600 leading-relaxed">
+                Ikuti perkembangan kegiatan, informasi, dan gagasan PMII UNIBA Madura.
+            </p>
+        </div>
+
+        <div id="public-news-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <p class="col-span-full text-center text-slate-500">
+                Memuat berita...
+            </p>
+        </div>
+
+        <div id="public-news-detail" class="hidden mt-10"></div>
+    </div>
+</section>   
 
     <!-- Tentang Kami & NDP / Nilai Dasar -->
     <section id="tentang" class="py-20 bg-white">
@@ -212,128 +292,39 @@
         </div>
     </section>
 
-    <!-- Daftar Rayon -->
-    <section id="rayon" class="py-20 bg-slate-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-                <div>
-                    <span class="text-pmii-blue font-bold text-sm uppercase tracking-widest">Basis Kaderisasi</span>
-                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
-                        Rayon di Bawah Naungan
-                    </h2>
-                </div>
-                <p class="text-slate-600 max-w-md text-sm">
-                    Kaderisasi PMII UNIBA Madura terbagi dalam beberapa rayon berdasarkan fakultas dan program studi untuk pendampingan yang optimal.
-                </p>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-6">
-                <!-- Rayon 1 -->
-                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/60 hover:shadow-lg transition-all">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="px-3 py-1 rounded-full bg-blue-100 text-pmii-blue text-xs font-bold">Fakultas Sains & Teknologi</span>
-                        <i data-lucide="cpu" class="w-5 h-5 text-pmii-blue"></i>
-                    </div>
-                    <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">Rayon Saintek</h3>
-                    <p class="text-slate-600 text-sm mb-4">
-                        Mewadahi mahasiswa Informatika, Sistem Informasi, Teknik Industri, dan program studi sains lainnya.
-                    </p>
-                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-500">
-                        <span>Kajian Teknologi & Nalar Kritis</span>
-                        <span class="text-pmii-blue font-bold">Aktif</span>
-                    </div>
-                </div>
-
-                <!-- Rayon 2 -->
-                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/60 hover:shadow-lg transition-all">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="px-3 py-1 rounded-full bg-yellow-100 text-amber-800 text-xs font-bold">Fakultas Ekonomi & Bisnis</span>
-                        <i data-lucide="trending-up" class="w-5 h-5 text-amber-600"></i>
-                    </div>
-                    <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">Rayon Ekonomi & Bisnis</h3>
-                    <p class="text-slate-600 text-sm mb-4">
-                        Rumah pergerakan bagi mahasiswa Manajemen dan Akuntansi yang fokus pada kewirausahaan dan ekonomi kerakyatan.
-                    </p>
-                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-500">
-                        <span>Kajian Ekonomi & Bisnis</span>
-                        <span class="text-pmii-blue font-bold">Aktif</span>
-                    </div>
-                </div>
-
-                <!-- Rayon 3 -->
-                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/60 hover:shadow-lg transition-all">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">KOPRI Komisariat</span>
-                        <i data-lucide="sparkles" class="w-5 h-5 text-indigo-600"></i>
-                    </div>
-                    <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">KOPRI UNIBA Madura</h3>
-                    <p class="text-slate-600 text-sm mb-4">
-                        Korps PMII Putri sebagai wadah pengembangan kepemimpinan, keilmuan, dan advokasi hak-hak perempuan.
-                    </p>
-                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-500">
-                        <span>SIG & Kajian Gender</span>
-                        <span class="text-pmii-blue font-bold">Aktif</span>
-                    </div>
-                </div>
-            </div>
+    <!-- Struktur Pengurus -->
+    <section id="struktur" class="py-20 bg-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-pmii-blue font-bold text-sm uppercase tracking-widest">Kepengurusan Komisariat</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Struktur Pengurus</h2>
+          <p class="text-slate-600">Susunan pengurus PMII Komisariat UNIBA Madura.</p>
         </div>
+        <div id="public-officers" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"><p class="col-span-full text-center text-slate-500">Memuat data pengurus...</p></div>
+      </div>
     </section>
 
-    <!-- Berita & Agenda -->
-    <section id="kegiatan" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-14">
-                <span class="text-pmii-blue font-bold text-sm uppercase tracking-widest">Informasi Terkini</span>
-                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
-                    Agenda & Berita Pergerakan
-                </h2>
-            </div>
 
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Artikel 1 -->
-                <article class="rounded-3xl overflow-hidden border border-slate-200 bg-white hover:shadow-xl transition-all flex flex-col">
-                    <img src="https://placehold.co/600x360/002B7F/FFD100?text=MAPABA+PMII+UNIBA" alt="Mapaba" class="w-full h-48 object-cover">
-                    <div class="p-6 flex-1 flex flex-col">
-                        <div class="flex items-center gap-2 text-xs text-slate-500 mb-3">
-                            <span class="px-2.5 py-1 rounded-md bg-blue-50 text-pmii-blue font-semibold">Kaderisasi</span>
-                            <span>•</span>
-                            <span>Sumenep</span>
-                        </div>
-                        <h3 class="font-heading font-bold text-lg text-slate-900 mb-2 hover:text-pmii-blue transition-colors">
-                            Pendaftaran Mapaba Raya PMII Komisariat UNIBA Madura Resmi Dibuka
-                        </h3>
-                        <p class="text-sm text-slate-600 mb-4 flex-1">
-                            Kesempatan bagi seluruh mahasiswa baru untuk berproses dan menempa diri menjadi kader ulul albab yang tangguh.
-                        </p>
-                        <a href="#kontak" class="text-sm font-bold text-pmii-blue inline-flex items-center gap-1 hover:gap-2 transition-all">
-                            Info Selengkapnya <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                        </a>
-                    </div>
-                </article>
 
-                <!-- Artikel 3 -->
-                <article class="rounded-3xl overflow-hidden border border-slate-200 bg-white hover:shadow-xl transition-all flex flex-col">
-                    <img src="https://placehold.co/600x360/1E4DB7/FFD100?text=BAKTI+SOSIAL" alt="Bakti Sosial" class="w-full h-48 object-cover">
-                    <div class="p-6 flex-1 flex flex-col">
-                        <div class="flex items-center gap-2 text-xs text-slate-500 mb-3">
-                            <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-semibold">Sosial</span>
-                            <span>•</span>
-                            <span>Pengabdian</span>
-                        </div>
-                        <h3 class="font-heading font-bold text-lg text-slate-900 mb-2 hover:text-pmii-blue transition-colors">
-                            PMII UNIBA Madura Gelar Bakti Sosial & Pengabdian Masyarakat
-                        </h3>
-                        <p class="text-sm text-slate-600 mb-4 flex-1">
-                            Wujud implementasi trilogi Amal Sholeh melalui kegiatan santunan, penghijauan, dan edukasi literasi desa.
-                        </p>
-                        <a href="#kontak" class="text-sm font-bold text-pmii-blue inline-flex items-center gap-1 hover:gap-2 transition-all">
-                            Lihat Dokumentasi <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                        </a>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
+   <!-- BERITA & AGENDA PERGERAKAN -->
+<section id="kegiatan" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="text-pmii-blue font-bold text-sm uppercase tracking-widest">
+        Informasi Terkini
+      </span>
+      <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
+        Agenda & Berita Pergerakan
+      </h2>
+    </div>
+
+    <div id="public-agenda-list" class="grid md:grid-cols-3 gap-8">
+      <p class="col-span-full text-center text-slate-500">
+        Memuat agenda...
+      </p>
+    </div>
+  </div>
+</section>
 
     <!-- Footer -->
     <footer id="kontak" class="bg-pmii-dark text-white pt-16 pb-10 border-t-4 border-pmii-yellow">
@@ -341,10 +332,8 @@
             <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
                 <div class="md:col-span-5">
                     <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-xl bg-pmii-yellow flex items-center justify-center">
-                            <svg class="w-6 h-6 text-pmii-blue" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 2L14.8 8.5L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.5L12 2Z"/>
-                            </svg>
+                        <div class="w-14 h-14 shrink-0 rounded-xl bg-pmii-yellow flex items-center justify-center overflow-hidden">
+                            <img src="https://res.cloudinary.com/dbbvwlmw/image/upload/f_auto,q_auto/apple-touch-icon" alt="Logo PMII Komisariat UNIBA Madura" width="512" height="512" class="w-full h-full object-cover">
                         </div>
                         <span class="font-heading font-extrabold text-xl tracking-wide">PMII <span class="text-pmii-yellow">UNIBA MADURA</span></span>
                     </div>
@@ -369,7 +358,7 @@
                     <ul class="space-y-2.5 text-sm text-blue-100">
                         <li><a href="#beranda" class="hover:text-pmii-yellow transition-colors">Beranda</a></li>
                         <li><a href="#tentang" class="hover:text-pmii-yellow transition-colors">Tentang Kami</a></li>
-                        <li><a href="#rayon" class="hover:text-pmii-yellow transition-colors">Daftar Rayon</a></li>
+                        <li><a href="#struktur" class="hover:text-pmii-yellow transition-colors">Struktur Pengurus</a></li>
                         <li><a href="#kegiatan" class="hover:text-pmii-yellow transition-colors">Berita & Agenda</a></li>
                     </ul>
                 </div>
@@ -458,7 +447,7 @@
                     </div>
                     <div>
                         <h3 class="font-heading font-bold text-lg leading-tight">Dashboard Admin Komisariat</h3>
-                        <p class="text-xs text-blue-200">Kelola Data Anggota & Kustomisasi Tampilan Website</p>
+                        <p class="text-xs text-blue-200">Kelola Data Anggota, Struktur Pengurus & Tampilan Website</p>
                     </div>
                 </div>
                 <button onclick="logout()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-red-500/80 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors">
@@ -473,6 +462,26 @@
                     <i data-lucide="users" class="w-4 h-4"></i>
                     Data Anggota (2018–2026)
                 </button>
+                <button id="admin-tab-officers" onclick="switchAdminSection('officers')" class="py-3.5 px-4 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition-all">
+                    <i data-lucide="users-round" class="w-4 h-4"></i> Struktur Pengurus
+                </button>
+
+<button id="admin-tab-news" onclick="switchAdminSection('news')" class="py-3.5 px-4 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition-all">
+    <i data-lucide="newspaper" class="w-4 h-4"></i>
+    Kelola Berita
+</button>
+
+<button id="admin-tab-agendas" onclick="switchAdminSection('agendas')" class="py-3.5 px-4 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition-all">
+    <i data-lucide="calendar-days" class="w-4 h-4"></i>
+    Kelola Agenda
+</button>
+
+<button id="admin-tab-comments" onclick="switchAdminSection('comments')" class="py-3.5 px-4 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition-all">
+    <i data-lucide="message-circle" class="w-4 h-4"></i>
+    Moderasi Komentar
+</button>
+
+
                 <button id="admin-tab-settings" onclick="switchAdminSection('settings')" class="py-3.5 px-4 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition-all">
                     <i data-lucide="palette" class="w-4 h-4"></i>
                     Edit Website (Logo, Warna & Teks)
@@ -506,19 +515,9 @@
                                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap</label>
                                     <input id="m-nama" type="text" required placeholder="Nama kader" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-pmii-blue focus:outline-none">
                                 </div>
-                                <div class="grid grid-cols-2 gap-3">
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 mb-1">NIM</label>
-                                        <input id="m-nim" type="text" required placeholder="NIM" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-pmii-blue focus:outline-none">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Rayon / Prodi</label>
-                                        <select id="m-rayon" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-pmii-blue focus:outline-none">
-                                            <option value="Saintek">Rayon Saintek</option>
-                                            <option value="Ekonomi & Bisnis">Rayon FEB</option>
-                                            <option value="KOPRI">KOPRI</option>
-                                        </select>
-                                    </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">NIM</label>
+                                    <input id="m-nim" type="text" required placeholder="NIM" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-pmii-blue focus:outline-none">
                                 </div>
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-700 mb-1">No. WhatsApp</label>
@@ -559,7 +558,7 @@
                                     <thead>
                                         <tr class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
                                             <th class="px-4 py-3 font-semibold">Nama & NIM</th>
-                                            <th class="px-4 py-3 font-semibold">Rayon</th>
+                                            
                                             <th class="px-4 py-3 font-semibold">No. WA</th>
                                             <th class="px-4 py-3 font-semibold text-pmii-blue">Username</th>
                                             <th class="px-4 py-3 font-semibold text-pmii-blue">Kata Sandi</th>
@@ -575,7 +574,227 @@
                     </div>
                 </div>
 
-                <!-- SECTION 2: PENGATURAN TAMPILAN WEBSITE (CMS) -->
+                <!-- SECTION STRUKTUR PENGURUS -->
+                <div id="admin-section-officers" class="hidden space-y-6">
+                  <div class="grid lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm h-fit">
+                      <h4 class="font-heading font-bold text-base text-slate-900 mb-4">Tambah / Edit Pengurus</h4>
+                      <form id="officer-form" class="space-y-3" onsubmit="saveOfficer(event)">
+                        <input type="hidden" id="o-id">
+                        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap</label><input id="o-name" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Jabatan</label><input id="o-position" required placeholder="Ketua Komisariat" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Angkatan / Kaderisasi</label><input id="o-cohort" placeholder="2024" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Pendidikan</label><input id="o-education" placeholder="Program studi / kampus" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Biodata Singkat</label><textarea id="o-bio" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
+                        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Foto</label><input id="o-photo" type="file" accept="image/*" class="w-full text-xs"></div>
+                        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Urutan Tampil</label><input id="o-order" type="number" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                        <label class="flex items-center gap-2 text-xs"><input id="o-active" type="checkbox" checked> Tampilkan di website</label>
+                        <button class="w-full py-2.5 rounded-xl bg-pmii-blue text-white font-bold text-sm">Simpan Pengurus</button>
+                        <button type="button" onclick="resetOfficerForm()" class="w-full py-2 rounded-xl bg-slate-100 text-slate-700 text-sm">Kosongkan Form</button>
+                      </form>
+                      <p id="officer-admin-message" class="text-xs mt-3 text-slate-600"></p>
+                    </div>
+                    <div class="lg:col-span-8 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                      <div class="flex justify-between items-center mb-4"><h4 class="font-heading font-bold">Daftar Pengurus</h4><button onclick="loadOfficersAdmin()" class="text-xs text-pmii-blue font-bold">Muat Ulang</button></div>
+                      <div id="admin-officers-list" class="space-y-3"><p class="text-sm text-slate-500">Memuat data...</p></div>
+                    </div>
+                  </div>
+                </div>
+
+<!-- SECTION 3: KELOLA BERITA -->
+<div id="admin-section-news" class="hidden space-y-6">
+  <div class="grid lg:grid-cols-12 gap-6">
+
+    <!-- FORM BERITA -->
+    <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm h-fit">
+      <h4 class="font-heading font-bold text-base mb-4">Tulis / Edit Berita</h4>
+
+      <form id="news-form" class="space-y-3" onsubmit="saveNews(event)">
+        <input type="hidden" id="news-id">
+
+        <div>
+          <label class="block text-xs font-semibold mb-1">Judul Berita</label>
+          <input id="news-title" required maxlength="200"
+            placeholder="Masukkan judul berita"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1">Ringkasan Berita</label>
+          <textarea id="news-excerpt" rows="3"
+            placeholder="Ringkasan singkat berita"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1">Kategori</label>
+          <select id="news-category" required
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            <option>Berita Organisasi</option>
+            <option>Kegiatan Kampus</option>
+            <option>Pendidikan</option>
+            <option>Sosial dan Kemasyarakatan</option>
+            <option>Opini dan Gagasan</option>
+            <option>Nasional</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1">Isi Berita</label>
+          <textarea id="news-content" required rows="10"
+            placeholder="Tuliskan isi berita lengkap..."
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1">Foto Utama Berita</label>
+          <input id="news-cover" type="file" accept="image/*"
+            class="w-full text-xs">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1">Status Berita</label>
+          <select id="news-status"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            <option value="draft">Simpan sebagai Draf</option>
+            <option value="published">Terbitkan Berita</option>
+          </select>
+        </div>
+
+        <button type="submit"
+          class="w-full py-2.5 rounded-xl bg-pmii-blue text-white font-bold text-sm">
+          Simpan Berita
+        </button>
+
+        <button type="button" onclick="resetNewsForm()"
+          class="w-full py-2 rounded-xl bg-slate-100 text-slate-700 text-sm">
+          Kosongkan Form
+        </button>
+      </form>
+
+      <p id="news-admin-message" class="text-xs mt-3 text-slate-600"></p>
+    </div>
+
+    <!-- DAFTAR BERITA -->
+    <div class="lg:col-span-7 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="flex justify-between items-center mb-4">
+        <h4 class="font-heading font-bold">Daftar Berita</h4>
+        <button type="button" onclick="loadNewsAdmin()"
+          class="text-xs text-pmii-blue font-bold">Muat Ulang</button>
+      </div>
+      <div id="admin-news-list" class="space-y-3">
+        <p class="text-sm text-slate-500">Berita akan dimuat di sini.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- SECTION KELOLA AGENDA -->
+<div id="admin-section-agendas" class="hidden space-y-6">
+
+  <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+    <h4 class="font-heading font-bold text-lg mb-4">Tambah / Edit Agenda</h4>
+
+    <form id="agenda-form" onsubmit="saveAgenda(event)" class="space-y-4">
+      <input type="hidden" id="agenda-id">
+
+      <div>
+        <label class="block text-sm font-bold mb-2">Judul Agenda</label>
+        <input id="agenda-title" type="text" required
+          class="w-full border rounded-xl p-3"
+          placeholder="Masukkan judul agenda">
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold mb-2">Kategori</label>
+        <input id="agenda-category" type="text"
+          class="w-full border rounded-xl p-3"
+          value="Kegiatan">
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold mb-2">Tanggal Kegiatan</label>
+        <input id="agenda-date" type="date"
+          class="w-full border rounded-xl p-3">
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold mb-2">Lokasi</label>
+        <input id="agenda-location" type="text"
+          class="w-full border rounded-xl p-3"
+          placeholder="Contoh: Kampus UNIBA Madura">
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold mb-2">Deskripsi</label>
+        <textarea id="agenda-description" rows="4"
+          class="w-full border rounded-xl p-3"
+          placeholder="Tuliskan deskripsi kegiatan"></textarea>
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold mb-2">Foto Agenda</label>
+        <input id="agenda-cover" type="file" accept="image/*"
+          class="w-full border rounded-xl p-3">
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold mb-2">Status</label>
+        <select id="agenda-status" class="w-full border rounded-xl p-3">
+          <option value="draft">Simpan sebagai Draft</option>
+          <option value="published">Terbitkan</option>
+        </select>
+      </div>
+
+      <div class="flex gap-2">
+        <button type="submit"
+          class="px-5 py-3 rounded-xl bg-blue-700 text-white font-bold">
+          Simpan Agenda
+        </button>
+
+        <button type="button" onclick="resetAgendaForm()"
+          class="px-5 py-3 rounded-xl bg-slate-100 text-slate-700 font-bold">
+          Batal
+        </button>
+      </div>
+
+      <p id="agenda-admin-message" class="text-sm"></p>
+    </form>
+  </div>
+
+  <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+    <h4 class="font-heading font-bold text-lg mb-4">Daftar Agenda</h4>
+    <div id="admin-agenda-list" class="space-y-3">
+      <p class="text-sm text-slate-500">Agenda akan dimuat di sini.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- SECTION MODERASI KOMENTAR -->
+<div id="admin-section-comments" class="hidden space-y-6">
+  <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+    <div class="flex justify-between items-center mb-5">
+      <div>
+        <h4 class="font-heading font-bold text-lg">Moderasi Komentar</h4>
+        <p class="text-sm text-slate-500">
+          Periksa dan setujui komentar sebelum tampil kepada publik.
+        </p>
+      </div>
+      <button type="button" onclick="loadCommentsAdmin()"
+        class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">
+        Muat Ulang
+      </button>
+    </div>
+
+    <div id="admin-comments-list" class="space-y-3">
+      <p class="text-sm text-slate-500">Komentar akan dimuat di sini.</p>
+    </div>
+  </div>
+</div>
+
+                
+<!-- SECTION 2: PENGATURAN TAMPILAN WEBSITE (CMS) -->
                 <div id="admin-section-settings" class="hidden">
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-100">
@@ -593,7 +812,7 @@
                             <div class="space-y-4">
                                 <h5 class="text-xs font-bold text-pmii-blue uppercase tracking-wider">1. Identitas, Logo & Warna</h5>
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1">URL Gambar Logo (kosongkan untuk logo bintang bawaan)</label>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">URL Gambar Logo (kosongkan untuk logo resmi PMII UNIBA)</label>
                                     <input id="cfg-logo-url" type="url" placeholder="https://contoh.com/logo-pmii.png" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-pmii-blue focus:outline-none">
                                 </div>
                                 <div class="grid grid-cols-2 gap-3">
@@ -622,7 +841,7 @@
                                         <input id="cfg-stat-1" type="text" value="250+" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Stat Rayon</label>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Stat Pengurus</label>
                                         <input id="cfg-stat-2" type="text" value="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
                                     </div>
                                     <div>
@@ -700,10 +919,6 @@
                         <p id="profile-angkatan" class="font-bold text-pmii-blue text-sm mt-0.5">-</p>
                     </div>
                     <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
-                        <p class="text-[11px] text-slate-500 font-medium">Rayon Naungan</p>
-                        <p id="profile-rayon" class="font-bold text-slate-900 text-sm mt-0.5">-</p>
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
                         <p class="text-[11px] text-slate-500 font-medium">No. WhatsApp</p>
                         <p id="profile-wa" class="font-bold text-slate-900 text-sm mt-0.5">-</p>
                     </div>
@@ -721,6 +936,11 @@
 
     <!-- JavaScript Interactivity -->
     <script>
+        // Koneksi Supabase (gunakan publishable/anon key, bukan service_role key)
+        const SUPABASE_URL = 'https://shwhpprgtluvsncjungx.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_vMaUgCHJDhB-qWvZk6FUIA_aePhSWNj';
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
         // Inisialisasi ikon Lucide
         lucide.createIcons();
 
@@ -748,8 +968,8 @@
         let currentLoginRole = 'anggota';
 
         const DEFAULT_MEMBERS = [
-            { id: 1, year: 2022, nama: 'Ahmad Fauzi', nim: '220101001', rayon: 'Saintek', wa: '081234567890', username: 'fauzi22', password: 'pmii2022' },
-            { id: 2, year: 2023, nama: 'Siti Aisyah', nim: '230201015', rayon: 'KOPRI', wa: '085234567891', username: 'aisyah23', password: 'pmii2023' }
+            { id: 1, year: 2022, nama: 'Ahmad Fauzi', nim: '220101001', wa: '081234567890', username: 'fauzi22', password: 'pmii2022' },
+            { id: 2, year: 2023, nama: 'Siti Aisyah', nim: '230201015', wa: '085234567891', username: 'aisyah23', password: 'pmii2023' }
         ];
 
         function loadMembersData() {
@@ -794,14 +1014,16 @@
             if (role === 'admin') {
                 btnAdmin.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition-all bg-white text-pmii-blue shadow-sm flex items-center justify-center gap-1.5';
                 btnAnggota.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5';
-                usernameLabel.textContent = 'Username Admin';
-                usernameInput.placeholder = 'Masukkan username admin';
+                usernameLabel.textContent = 'Email Admin Supabase';
+                usernameInput.type = 'email';
+                usernameInput.placeholder = 'email-admin@contoh.com';
                 submitBtn.textContent = 'Masuk sebagai Admin';
-                hintBox.innerHTML = 'Akses Demo Admin: <span class="font-semibold text-slate-700">admin</span> / <span class="font-semibold text-slate-700">admin123</span>';
+                hintBox.textContent = 'Masuk menggunakan email dan kata sandi akun Admin Supabase.';
             } else {
                 btnAnggota.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition-all bg-white text-pmii-blue shadow-sm flex items-center justify-center gap-1.5';
                 btnAdmin.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5';
                 usernameLabel.textContent = 'Username Anggota';
+                usernameInput.type = 'text';
                 usernameInput.placeholder = 'Masukkan username anggota';
                 submitBtn.textContent = 'Masuk sebagai Anggota';
                 hintBox.innerHTML = 'Gunakan username & kata sandi yang dibuat oleh Admin Komisariat.';
@@ -823,20 +1045,28 @@
             loginModal.classList.remove('flex');
         }
 
-        function handleLogin(e) {
+        async function handleLogin(e) {
             e.preventDefault();
             const u = document.getElementById('login-username').value.trim();
             const p = document.getElementById('login-password').value.trim();
 
             if (currentLoginRole === 'admin') {
-                if (u === 'admin' && p === 'admin123') {
+                try {
+                    const { data, error } = await supabaseClient.auth.signInWithPassword({ email: u, password: p });
+                    if (error) throw error;
+                    const { data: profile, error: profileError } = await supabaseClient.from('profiles').select('role').eq('id', data.user.id).single();
+                    if (profileError || profile?.role !== 'admin') {
+                        await supabaseClient.auth.signOut();
+                        throw new Error('Akun ini belum memiliki role admin di tabel profiles.');
+                    }
                     closeLoginModal();
                     openAdminDashboard();
                     return;
+                } catch (err) {
+                    loginErrorText.textContent = err.message || 'Login admin gagal. Periksa email dan kata sandi.';
+                    loginError.classList.remove('hidden');
+                    return;
                 }
-                loginErrorText.textContent = 'Username atau kata sandi Admin salah.';
-                loginError.classList.remove('hidden');
-                return;
             }
 
             // Login sebagai Anggota
@@ -860,32 +1090,54 @@
             lucide.createIcons();
         }
 
-        function switchAdminSection(section) {
-            const tabMembers = document.getElementById('admin-tab-members');
-            const tabSettings = document.getElementById('admin-tab-settings');
-            const secMembers = document.getElementById('admin-section-members');
-            const secSettings = document.getElementById('admin-section-settings');
+        
+function switchAdminSection(section) {
+  const sections = {
+    members: 'admin-section-members',
+    settings: 'admin-section-settings',
+    officers: 'admin-section-officers',
+    news: 'admin-section-news',
+    agendas: 'admin-section-agendas',
+    comments: 'admin-section-comments'
+  };
 
-            if (section === 'settings') {
-                tabSettings.className = 'py-3.5 px-4 text-xs sm:text-sm font-bold border-b-2 border-pmii-blue text-pmii-blue flex items-center gap-2 transition-all';
-                tabMembers.className = 'py-3.5 px-4 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition-all';
-                secSettings.classList.remove('hidden');
-                secMembers.classList.add('hidden');
-                syncSettingsFormInputs(siteConfig);
-            } else {
-                tabMembers.className = 'py-3.5 px-4 text-xs sm:text-sm font-bold border-b-2 border-pmii-blue text-pmii-blue flex items-center gap-2 transition-all';
-                tabSettings.className = 'py-3.5 px-4 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition-all';
-                secMembers.classList.remove('hidden');
-                secSettings.classList.add('hidden');
-            }
-            lucide.createIcons();
-        }
+  const tabs = {
+    members: 'admin-tab-members',
+    settings: 'admin-tab-settings',
+    officers: 'admin-tab-officers',
+    news: 'admin-tab-news',
+    agendas: 'admin-tab-agendas',
+    comments: 'admin-tab-comments'
+  };
+
+  Object.keys(sections).forEach(key => {
+    const sectionElement = document.getElementById(sections[key]);
+    const tab = document.getElementById(tabs[key]);
+
+    if (sectionElement) {
+      sectionElement.classList.toggle('hidden', key !== section);
+    }
+
+    if (tab) {
+      tab.className = key === section
+        ? 'py-3.5 px-4 text-xs sm:text-sm font-bold border-b-2 border-pmii-blue text-pmii-blue flex items-center gap-2 transition-all'
+        : 'py-3.5 px-4 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition-all';
+    }
+  });
+
+  if (section === 'settings') syncSettingsFormInputs(siteConfig);
+  if (section === 'officers') loadOfficersAdmin();
+  if (section === 'news') loadNewsAdmin();
+  if (section === 'agendas') loadAgendasAdmin();
+  if (section === 'comments') loadCommentsAdmin();
+
+  lucide.createIcons();
+}
 
         function openMemberDashboard(member) {
             document.getElementById('profile-nama').textContent = member.nama;
             document.getElementById('profile-nim').textContent = member.nim;
             document.getElementById('profile-angkatan').textContent = 'Angkatan ' + member.year;
-            document.getElementById('profile-rayon').textContent = 'Rayon ' + member.rayon;
             document.getElementById('profile-wa').textContent = member.wa;
             memberModal.classList.remove('hidden');
             memberModal.classList.add('flex');
@@ -932,7 +1184,7 @@
             if (filtered.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="6" class="px-4 py-10 text-center text-slate-400 text-sm">
+                        <td colspan="5" class="px-4 py-10 text-center text-slate-400 text-sm">
                             Belum ada data anggota untuk Angkatan ${currentYear}. Silakan isi formulir di samping.
                         </td>
                     </tr>
@@ -946,7 +1198,7 @@
                         <div class="font-bold text-slate-900">${m.nama}</div>
                         <div class="text-xs text-slate-500">${m.nim}</div>
                     </td>
-                    <td class="px-4 py-3 text-slate-700">${m.rayon}</td>
+                    
                     <td class="px-4 py-3 text-slate-600 text-xs">${m.wa}</td>
                     <td class="px-4 py-3 font-mono text-xs font-semibold text-pmii-blue">${m.username}</td>
                     <td class="px-4 py-3 font-mono text-xs text-slate-700 bg-yellow-50/50">${m.password}</td>
@@ -967,7 +1219,6 @@
                 year: currentYear,
                 nama: document.getElementById('m-nama').value.trim(),
                 nim: document.getElementById('m-nim').value.trim(),
-                rayon: document.getElementById('m-rayon').value,
                 wa: document.getElementById('m-wa').value.trim(),
                 username: document.getElementById('m-username').value.trim(),
                 password: document.getElementById('m-password').value.trim()
@@ -987,8 +1238,779 @@
         }
 
         // ==========================================
+        // STRUKTUR PENGURUS - SUPABASE DATABASE & STORAGE
+        // ==========================================
+        let officerCache = [];
+        const esc = (v='') => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        async function loadOfficersPublic() {
+          const box = document.getElementById('public-officers');
+          try {
+            const { data, error } = await supabaseClient.from('officers').select('*').eq('is_active', true).order('display_order').order('created_at');
+            if (error) throw error;
+            document.getElementById('site-stat-2').textContent = data.length;
+            box.innerHTML = data.length ? data.map(o => `<article class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm text-center"><img src="${o.photo_path ? supabaseClient.storage.from('officer-photos').getPublicUrl(o.photo_path).data.publicUrl : 'https://placehold.co/400x400?text=Foto+Pengurus'}" alt="${esc(o.full_name)}" class="w-36 h-36 mx-auto rounded-2xl object-cover mb-4 bg-slate-100"><h3 class="font-heading font-bold text-lg text-slate-900">${esc(o.full_name)}</h3><p class="text-pmii-blue font-bold text-sm mt-1">${esc(o.position)}</p>${o.cohort ? `<p class="text-xs text-slate-500 mt-2">Angkatan ${esc(o.cohort)}</p>` : ''}${o.education ? `<p class="text-xs text-slate-500 mt-1">${esc(o.education)}</p>` : ''}${o.bio ? `<p class="text-sm text-slate-600 mt-3">${esc(o.bio)}</p>` : ''}</article>`).join('') : '<p class="col-span-full text-center text-slate-500">Data pengurus belum ditambahkan oleh admin.</p>';
+          } catch (e) { box.innerHTML = '<p class="col-span-full text-center text-red-600">Data pengurus belum dapat dimuat. Periksa koneksi Supabase.</p>'; console.error(e); }
+        }
+        async function loadOfficersAdmin() {
+          const box = document.getElementById('admin-officers-list');
+          box.innerHTML = '<p class="text-sm text-slate-500">Memuat data...</p>';
+          const { data, error } = await supabaseClient.from('officers').select('*').order('display_order').order('created_at');
+          if (error) { box.innerHTML = `<p class="text-sm text-red-600">${esc(error.message)}</p>`; return; }
+          officerCache = data || [];
+          box.innerHTML = officerCache.length ? officerCache.map(o => `<div class="flex items-center gap-3 border-b border-slate-100 pb-3"><img src="${o.photo_path ? supabaseClient.storage.from('officer-photos').getPublicUrl(o.photo_path).data.publicUrl : 'https://placehold.co/80x80?text=Foto'}" class="w-14 h-14 rounded-xl object-cover"><div class="min-w-0 flex-1"><p class="font-bold text-sm">${esc(o.full_name)}</p><p class="text-xs text-slate-500">${esc(o.position)} · ${o.is_active ? 'Tampil' : 'Disembunyikan'}</p></div><button onclick="editOfficer('${o.id}')" class="text-xs font-bold text-blue-700">Edit</button><button onclick="deleteOfficer('${o.id}')" class="text-xs font-bold text-red-600">Hapus</button></div>`).join('') : '<p class="text-sm text-slate-500">Belum ada data pengurus.</p>';
+        }
+        function resetOfficerForm() { document.getElementById('officer-form').reset(); document.getElementById('o-id').value=''; document.getElementById('o-order').value=0; document.getElementById('o-active').checked=true; }
+        function editOfficer(id) { const o=officerCache.find(x=>x.id===id); if(!o)return; document.getElementById('o-id').value=o.id; document.getElementById('o-name').value=o.full_name||''; document.getElementById('o-position').value=o.position||''; document.getElementById('o-cohort').value=o.cohort||''; document.getElementById('o-education').value=o.education||''; document.getElementById('o-bio').value=o.bio||''; document.getElementById('o-order').value=o.display_order||0; document.getElementById('o-active').checked=!!o.is_active; document.getElementById('officer-admin-message').textContent='Mode edit: pilih foto baru jika ingin mengganti foto.'; }
+        async function saveOfficer(e) {
+          e.preventDefault(); const msg=document.getElementById('officer-admin-message'); msg.textContent='Menyimpan...';
+          try { const id=document.getElementById('o-id').value || crypto.randomUUID(); const old=officerCache.find(x=>x.id===id); let photo_path=old?.photo_path||null; const file=document.getElementById('o-photo').files[0];
+            if(file){ if(!file.type.startsWith('image/')) throw new Error('File harus berupa gambar.'); if(file.size>5*1024*1024) throw new Error('Ukuran foto maksimal 5 MB.'); const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg'; const path=`${id}/${Date.now()}.${ext}`; const {error:upErr}=await supabaseClient.storage.from('officer-photos').upload(path,file,{upsert:true,contentType:file.type}); if(upErr)throw upErr; photo_path=path; }
+            const payload={id,full_name:document.getElementById('o-name').value.trim(),position:document.getElementById('o-position').value.trim(),cohort:document.getElementById('o-cohort').value.trim()||null,education:document.getElementById('o-education').value.trim()||null,bio:document.getElementById('o-bio').value.trim()||null,photo_path,display_order:Number(document.getElementById('o-order').value)||0,is_active:document.getElementById('o-active').checked,updated_at:new Date().toISOString()};
+            const {error}=await supabaseClient.from('officers').upsert(payload); if(error)throw error; msg.textContent='Data pengurus berhasil disimpan.'; resetOfficerForm(); await loadOfficersAdmin(); await loadOfficersPublic();
+          } catch(err){msg.textContent='Gagal menyimpan: '+err.message;}
+        }
+
+let newsCache = [];
+
+function resetNewsForm() {
+  document.getElementById('news-form').reset();
+  document.getElementById('news-id').value = '';
+  document.getElementById('news-admin-message').textContent = '';
+}
+
+async function loadNewsAdmin() {
+  const box = document.getElementById('admin-news-list');
+  box.innerHTML = '<p class="text-sm text-slate-500">Memuat berita...</p>';
+
+  const { data, error } = await supabaseClient
+    .from('news')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    box.innerHTML = `<p class="text-sm text-red-600">${esc(error.message)}</p>`;
+    return;
+  }
+
+  newsCache = data || [];
+
+  box.innerHTML = newsCache.length
+    ? newsCache.map(n => {
+        const photo = n.cover_image
+          ? supabaseClient.storage.from('news-photos').getPublicUrl(n.cover_image).data.publicUrl
+          : 'https://placehold.co/120x80?text=Berita';
+
+        return `
+          <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+            <img src="${esc(photo)}" class="w-20 h-14 rounded-lg object-cover">
+            <div class="min-w-0 flex-1">
+              <p class="font-bold text-sm">${esc(n.title)}</p>
+              <p class="text-xs text-slate-500">${esc(n.category)} · ${n.status === 'published' ? 'Terbit' : 'Draf'}</p>
+            </div>
+            <button type="button" onclick="editNews('${n.id}')" class="text-xs font-bold text-blue-700">Edit</button>
+            <button type="button" onclick="deleteNews('${n.id}')" class="text-xs font-bold text-red-600">Hapus</button>
+          </div>`;
+      }).join('')
+    : '<p class="text-sm text-slate-500">Belum ada berita.</p>';
+}
+let agendaCache = [];
+
+function resetAgendaForm() {
+  document.getElementById('agenda-form').reset();
+  document.getElementById('agenda-id').value = '';
+  document.getElementById('agenda-admin-message').textContent = '';
+}
+
+async function loadAgendasAdmin() {
+  const box = document.getElementById('admin-agenda-list');
+  if (!box) return;
+
+  box.innerHTML = '<p class="text-sm text-slate-500">Memuat agenda...</p>';
+
+  const { data, error } = await supabaseClient
+    .from('agendas')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    box.innerHTML = `<p class="text-sm text-red-600">${esc(error.message)}</p>`;
+    return;
+  }
+
+  agendaCache = data || [];
+
+  box.innerHTML = agendaCache.length
+    ? agendaCache.map(a => `
+      <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+        <div class="min-w-0 flex-1">
+          <p class="font-bold text-sm">${esc(a.title)}</p>
+          <p class="text-xs text-slate-500">
+            ${esc(a.category || 'Kegiatan')} · ${a.status === 'published' ? 'Terbit' : 'Draf'}
+          </p>
+        </div>
+        <button type="button" onclick="editAgenda('${a.id}')"
+          class="text-xs font-bold text-blue-700">Edit</button>
+        <button type="button" onclick="deleteAgenda('${a.id}')"
+          class="text-xs font-bold text-red-600">Hapus</button>
+      </div>
+    `).join('')
+    : '<p class="text-sm text-slate-500">Belum ada agenda.</p>';
+}
+
+async function saveAgenda(event) {
+  event.preventDefault();
+
+  const msg = document.getElementById('agenda-admin-message');
+  msg.textContent = 'Menyimpan agenda...';
+
+  const id = document.getElementById('agenda-id').value;
+  const title = document.getElementById('agenda-title').value.trim();
+  const category = document.getElementById('agenda-category').value.trim();
+  const eventDate = document.getElementById('agenda-date').value;
+  const location = document.getElementById('agenda-location').value.trim();
+  const description = document.getElementById('agenda-description').value.trim();
+  const status = document.getElementById('agenda-status').value;
+  const file = document.getElementById('agenda-cover').files[0];
+
+  if (!title) {
+    msg.textContent = 'Judul agenda wajib diisi.';
+    return;
+  }
+
+  let coverImage = null;
+
+  if (file) {
+    if (!file.type.startsWith('image/')) {
+      msg.textContent = 'File harus berupa gambar.';
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      msg.textContent = 'Ukuran foto maksimal 5 MB.';
+      return;
+    }
+
+    const fileName = Date.now() + '-' + file.name.replace(/[^a-zA-Z0-9.-]/g, '-');
+
+    const { error: uploadError } = await supabaseClient.storage
+      .from('agenda-photos')
+      .upload(fileName, file);
+
+    if (uploadError) {
+      msg.textContent = 'Gagal mengunggah foto: ' + uploadError.message;
+      return;
+    }
+
+    coverImage = fileName;
+  }
+
+  const agendaData = {
+    title,
+    category,
+    event_date: eventDate || null,
+    location,
+    description,
+    status,
+    updated_at: new Date().toISOString()
+  };
+
+  if (coverImage) agendaData.cover_image = coverImage;
+
+  if (!id) {
+    agendaData.created_at = new Date().toISOString();
+  }
+
+  if (status === 'published') {
+    agendaData.published_at = new Date().toISOString();
+  }
+
+  const query = id
+    ? supabaseClient.from('agendas').update(agendaData).eq('id', id)
+    : supabaseClient.from('agendas').insert(agendaData);
+
+  const { error } = await query;
+
+  if (error) {
+    msg.textContent = 'Gagal menyimpan agenda: ' + error.message;
+    return;
+  }
+
+  resetAgendaForm();
+  msg.textContent = 'Agenda berhasil disimpan.';
+  await loadAgendasAdmin();
+}
+function editAgenda(id) {
+  const a = agendaCache.find(item => item.id === id);
+  if (!a) return;
+
+  document.getElementById('agenda-id').value = a.id;
+  document.getElementById('agenda-title').value = a.title || '';
+  document.getElementById('agenda-category').value = a.category || 'Kegiatan';
+  document.getElementById('agenda-date').value = a.event_date || '';
+  document.getElementById('agenda-location').value = a.location || '';
+  document.getElementById('agenda-description').value = a.description || '';
+  document.getElementById('agenda-status').value = a.status || 'draft';
+
+  document.getElementById('agenda-admin-message').textContent =
+    'Mode edit agenda: ' + a.title;
+
+  document.getElementById('admin-section-agendas')
+    .scrollIntoView({ behavior: 'smooth' });
+}
+
+async function deleteAgenda(id) {
+  if (!confirm('Yakin ingin menghapus agenda ini?')) return;
+
+  const { error } = await supabaseClient
+    .from('agendas')
+    .delete()
+    .eq('id', id);
+
+  if (error) {
+    alert('Gagal menghapus agenda: ' + error.message);
+    return;
+  }
+
+  alert('Agenda berhasil dihapus.');
+  await loadAgendasAdmin();
+}
+async function loadCommentsAdmin() {
+  const box = document.getElementById('admin-comments-list');
+  if (!box) return;
+
+  box.innerHTML = '<p class="text-sm text-slate-500">Memuat komentar...</p>';
+
+  const { data, error } = await supabaseClient
+    .from('news_comments')
+    .select('id, news_id, name, comment, status, created_at, news(title)')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    box.innerHTML = `<p class="text-sm text-red-600">${esc(error.message)}</p>`;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    box.innerHTML = '<p class="text-sm text-slate-500">Belum ada komentar.</p>';
+    return;
+  }
+
+  box.innerHTML = data.map(c => `
+    <div class="border rounded-xl p-4 mb-3 bg-white">
+      <p class="font-bold">${esc(c.name)}</p>
+      <p class="text-xs text-slate-500 mb-2">
+        Berita: ${esc(c.news?.title || 'Berita tidak ditemukan')}
+        · ${new Date(c.created_at).toLocaleDateString('id-ID')}
+      </p>
+      <p class="text-sm text-slate-700 whitespace-pre-wrap mb-3">${esc(c.comment)}</p>
+      <p class="text-xs font-bold mb-3">
+        Status: ${c.status === 'approved' ? 'Disetujui' : 'Menunggu persetujuan'}
+      </p>
+      <div class="flex gap-2">
+        ${c.status !== 'approved' ? `
+          <button onclick="approveNewsComment('${c.id}')"
+            class="px-4 py-2 rounded-lg bg-green-600 text-white text-xs font-bold">
+            Setujui
+          </button>` : ''}
+        <button onclick="deleteNewsComment('${c.id}')"
+          class="px-4 py-2 rounded-lg bg-red-600 text-white text-xs font-bold">
+          Hapus
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function approveNewsComment(id) {
+  const { error } = await supabaseClient
+    .from('news_comments')
+    .update({ status: 'approved' })
+    .eq('id', id);
+
+  if (error) {
+    alert('Gagal menyetujui komentar: ' + error.message);
+    return;
+  }
+
+  alert('Komentar berhasil disetujui.');
+  loadCommentsAdmin();
+}
+
+async function deleteNewsComment(id) {
+  if (!confirm('Yakin ingin menghapus komentar ini?')) return;
+
+  const { error } = await supabaseClient
+    .from('news_comments')
+    .delete()
+    .eq('id', id);
+
+  if (error) {
+    alert('Gagal menghapus komentar: ' + error.message);
+    return;
+  }
+
+  alert('Komentar berhasil dihapus.');
+  loadCommentsAdmin();
+}
+
+async function loadPublicAgendas() {
+  const box = document.getElementById('public-agenda-list');
+  if (!box) return;
+
+  box.innerHTML = '<p class="col-span-full text-center text-slate-500">Memuat agenda...</p>';
+
+  const { data, error } = await supabaseClient
+    .from('agendas')
+    .select('*')
+    .eq('status', 'published')
+    .order('event_date', { ascending: true });
+
+  if (error) {
+    box.innerHTML = '<p class="col-span-full text-center text-red-600">Agenda gagal dimuat.</p>';
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    box.innerHTML = '<p class="col-span-full text-center text-slate-500">Belum ada agenda yang diterbitkan.</p>';
+    return;
+  }
+
+  box.innerHTML = data.map(a => {
+    const photo = a.cover_image
+      ? supabaseClient.storage.from('agenda-photos').getPublicUrl(a.cover_image).data.publicUrl
+      : 'https://placehold.co/600x360/002B7F/FFD100?text=PMII+UNIBA';
+
+    const tanggal = a.event_date
+      ? new Date(a.event_date + 'T00:00:00').toLocaleDateString('id-ID', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        })
+      : 'Tanggal belum ditentukan';
+
+    return `
+      <article class="rounded-3xl overflow-hidden border border-slate-200 bg-white hover:shadow-xl transition-all flex flex-col">
+        <img src="${esc(photo)}" alt="${esc(a.title)}" class="w-full h-48 object-cover">
+        <div class="p-6 flex-1 flex flex-col">
+          <div class="flex items-center gap-2 text-xs text-slate-500 mb-3">
+            <span class="px-2.5 py-1 rounded-md bg-blue-50 text-pmii-blue font-semibold">${esc(a.category || 'Kegiatan')}</span>
+            <span>•</span>
+            <span>${esc(a.location || 'PMII UNIBA Madura')}</span>
+          </div>
+          <p class="text-xs text-slate-400 mb-2">${tanggal}</p>
+          <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">${esc(a.title)}</h3>
+          <p class="text-sm text-slate-600 flex-1">${esc(a.description || '')}</p>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+async function loadPublicNews() {
+  const list = document.getElementById('public-news-list');
+  const detail = document.getElementById('public-news-detail');
+
+  if (!list || !detail) return;
+
+  list.classList.remove('hidden');
+  detail.classList.add('hidden');
+
+  list.innerHTML = '<p class="col-span-full text-center text-slate-500">Memuat berita...</p>';
+
+  const { data, error } = await supabaseClient
+    .from('news')
+    .select('*')
+    .eq('status', 'published')
+    .order('published_at', { ascending: false });
+
+  if (error) {
+    list.innerHTML = '<p class="col-span-full text-center text-red-600">Berita gagal dimuat.</p>';
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.innerHTML = '<p class="col-span-full text-center text-slate-500">Belum ada berita yang diterbitkan.</p>';
+    return;
+  }
+
+  list.innerHTML = data.map(n => {
+    const photo = n.cover_image
+      ? supabaseClient.storage.from('news-photos').getPublicUrl(n.cover_image).data.publicUrl
+      : 'https://placehold.co/600x360/002B7F/FFD100?text=PMII+UNIBA';
+
+    const tanggal = new Date(n.published_at || n.created_at)
+      .toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+    return `
+      <article class="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-xl transition-all flex flex-col">
+        <img src="${esc(photo)}" alt="${esc(n.title)}" class="w-full h-48 object-cover">
+        <div class="p-6 flex-1 flex flex-col">
+          <p class="text-xs text-pmii-blue font-bold mb-2">${esc(n.category)}</p>
+          <p class="text-xs text-slate-400 mb-3">${tanggal}</p>
+          <h3 class="font-heading font-bold text-lg text-slate-900 mb-3">${esc(n.title)}</h3>
+          <p class="text-sm text-slate-600 mb-5 flex-1">${esc(n.excerpt || '')}</p>
+          <button onclick="openPublicNews('${n.id}')" class="text-left text-sm font-bold text-pmii-blue">
+            Baca Selengkapnya →
+          </button>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+
+async function openPublicNews(id) {
+  const list = document.getElementById('public-news-list');
+  const detail = document.getElementById('public-news-detail');
+
+  const { data: n, error } = await supabaseClient
+    .from('news')
+    .select('*')
+    .eq('id', id)
+    .eq('status', 'published')
+    .single();
+
+  if (error || !n) {
+    alert('Berita tidak dapat ditemukan.');
+    return;
+  }
+
+  await supabaseClient.rpc('increment_news_view', {
+    p_news_id: id
+  });
+
+  const photo = n.cover_image
+    ? supabaseClient.storage.from('news-photos').getPublicUrl(n.cover_image).data.publicUrl
+    : 'https://placehold.co/800x450/002B7F/FFD100?text=PMII+UNIBA';
+
+  const tanggal = new Date(n.published_at || n.created_at)
+    .toLocaleDateString('id-ID', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
+
+  const sudahLike = localStorage.getItem('pmii-like-' + id) === 'yes';
+
+  list.classList.add('hidden');
+  detail.classList.remove('hidden');
+
+  detail.innerHTML = `
+    <article class="max-w-4xl mx-auto bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
+      <img src="${esc(photo)}" alt="${esc(n.title)}" class="w-full max-h-[450px] object-cover">
+
+      <div class="p-6 sm:p-10">
+        <p class="text-sm font-bold text-pmii-blue mb-2">
+          ${esc(n.category)} · ${tanggal}
+        </p>
+
+        <h1 class="font-heading text-2xl sm:text-4xl font-extrabold text-slate-900 mb-6">
+          ${esc(n.title)}
+        </h1>
+
+        <div class="flex flex-wrap gap-4 text-sm text-slate-500 mb-6">
+          <span><i data-lucide="eye" class="inline w-4 h-4"></i>
+            ${Number(n.view_count || 0) + 1} pembaca</span>
+          <span><i data-lucide="heart" class="inline w-4 h-4"></i>
+            <span id="news-like-count">${Number(n.like_count || 0)}</span> suka</span>
+        </div>
+
+        <div class="text-slate-700 leading-8 whitespace-pre-wrap">
+          ${esc(n.content)}
+        </div>
+
+        <div class="flex flex-wrap gap-3 border-y border-slate-200 py-5 my-8">
+          <button onclick="likePublicNews('${id}')"
+            class="px-4 py-2 rounded-xl ${sudahLike ? 'bg-red-100 text-red-600' : 'bg-slate-100 text-slate-700'} font-bold text-sm">
+            ♥ ${sudahLike ? 'Disukai' : 'Suka'}
+          </button>
+
+          <button onclick="sharePublicNews('${id}')"
+            class="px-4 py-2 rounded-xl bg-green-100 text-green-700 font-bold text-sm">
+            Bagikan
+          </button>
+        </div>
+
+        <section class="mt-8">
+          <h2 class="text-xl font-bold mb-4">Komentar Pembaca</h2>
+
+          <form onsubmit="submitNewsComment(event, '${id}')"
+            class="space-y-3 mb-8">
+            <input id="comment-name" required maxlength="60"
+              placeholder="Nama Anda"
+              class="w-full border border-slate-300 rounded-xl p-3">
+
+            <textarea id="comment-text" required maxlength="2000"
+              placeholder="Tulis komentar..."
+              class="w-full border border-slate-300 rounded-xl p-3"
+              rows="4"></textarea>
+
+            <button type="submit"
+              class="px-5 py-3 rounded-xl bg-pmii-blue text-white font-bold text-sm">
+              Kirim Komentar
+            </button>
+
+            <p id="comment-message" class="text-sm text-slate-500"></p>
+          </form>
+
+          <div id="approved-comments" class="space-y-4">
+            Memuat komentar...
+          </div>
+        </section>
+
+        <button onclick="loadPublicNews(); document.getElementById('berita').scrollIntoView({behavior:'smooth'});"
+          class="mt-8 px-5 py-3 rounded-xl bg-pmii-blue text-white font-bold text-sm">
+          ← Kembali ke Daftar Berita
+        </button>
+      </div>
+    </article>
+  `;
+
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+
+  await loadApprovedNewsComments(id);
+
+  document.getElementById('berita').scrollIntoView({
+    behavior: 'smooth'
+  });
+}
+
+
+async function likePublicNews(id) {
+  const key = 'pmii-like-' + id;
+
+  if (localStorage.getItem(key) === 'yes') {
+    alert('Anda sudah menyukai berita ini.');
+    return;
+  }
+
+  const { error } = await supabaseClient.rpc('increment_news_like', {
+    p_news_id: id
+  });
+
+  if (error) {
+    alert('Gagal memberikan suka: ' + error.message);
+    return;
+  }
+
+  localStorage.setItem(key, 'yes');
+
+  const count = document.getElementById('news-like-count');
+  if (count) count.textContent = Number(count.textContent) + 1;
+
+  await openPublicNews(id);
+}
+
+async function sharePublicNews(id) {
+  const url = window.location.origin + window.location.pathname + '#berita';
+  const title = document.querySelector('#public-news-detail h1')?.textContent || 'Berita PMII UNIBA Madura';
+  const shareUrl = 'https://wa.me/?text=' + encodeURIComponent(title + '\n' + url);
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title, text: title, url });
+    } catch (err) {}
+  } else {
+    window.open(shareUrl, '_blank');
+  }
+}
+
+async function submitNewsComment(event, id) {
+  event.preventDefault();
+
+  const name = document.getElementById('comment-name').value.trim();
+  const comment = document.getElementById('comment-text').value.trim();
+  const msg = document.getElementById('comment-message');
+
+  if (!name || !comment) return;
+
+  msg.textContent = 'Mengirim komentar...';
+
+  const { error } = await supabaseClient
+    .from('news_comments')
+    .insert({
+      news_id: id,
+      name,
+      comment,
+      status: 'pending'
+    });
+
+  if (error) {
+    msg.textContent = 'Gagal mengirim komentar: ' + error.message;
+    return;
+  }
+
+  document.getElementById('comment-name').value = '';
+  document.getElementById('comment-text').value = '';
+  msg.textContent = 'Komentar berhasil dikirim dan menunggu persetujuan admin.';
+}
+
+async function loadApprovedNewsComments(id) {
+  const box = document.getElementById('approved-comments');
+  if (!box) return;
+
+  const { data, error } = await supabaseClient
+    .from('news_comments')
+    .select('name, comment, created_at')
+    .eq('news_id', id)
+    .eq('status', 'approved')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    box.textContent = 'Komentar belum dapat dimuat.';
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    box.innerHTML = '<p class="text-sm text-slate-500">Belum ada komentar.</p>';
+    return;
+  }
+
+  box.innerHTML = data.map(c => `
+    <div class="border-b border-slate-200 pb-4">
+      <p class="font-bold text-sm">${esc(c.name)}</p>
+      <p class="text-xs text-slate-400 mb-2">
+        ${new Date(c.created_at).toLocaleDateString('id-ID')}
+      </p>
+      <p class="text-sm text-slate-700 whitespace-pre-wrap">${esc(c.comment)}</p>
+    </div>
+  `).join('');
+}
+
+
+async function saveNews(e) {
+  e.preventDefault();
+
+  const msg = document.getElementById('news-admin-message');
+  msg.textContent = 'Menyimpan berita...';
+
+  try {
+    const id = document.getElementById('news-id').value || crypto.randomUUID();
+    const old = newsCache.find(n => n.id === id);
+    let cover_image = old?.cover_image || null;
+
+    const file = document.getElementById('news-cover').files[0];
+
+    if (file) {
+      if (!file.type.startsWith('image/')) {
+        throw new Error('File harus berupa gambar.');
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        throw new Error('Ukuran foto maksimal 5 MB.');
+      }
+
+      const ext = (file.name.split('.').pop() || 'jpg')
+        .toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+
+      const path = `${id}/${Date.now()}.${ext}`;
+
+      const { error: uploadError } = await supabaseClient
+        .storage.from('news-photos')
+        .upload(path, file, { upsert: true, contentType: file.type });
+
+      if (uploadError) throw uploadError;
+      cover_image = path;
+    }
+
+    const title = document.getElementById('news-title').value.trim();
+    const content = document.getElementById('news-content').value.trim();
+    const excerpt = document.getElementById('news-excerpt').value.trim()
+      || content.slice(0, 200);
+
+    const slug = title.toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '') + '-' + id.slice(0, 8);
+
+    const status = document.getElementById('news-status').value;
+    const { data: authData, error: authError } = await supabaseClient.auth.getUser();
+    if (authError) throw authError;
+
+    const payload = {
+      id,
+      title,
+      slug,
+      excerpt,
+      content,
+      category: document.getElementById('news-category').value,
+      cover_image,
+      author_id: authData.user?.id || null,
+      status,
+      published_at: status === 'published'
+        ? (old?.published_at || new Date().toISOString())
+        : null,
+      updated_at: new Date().toISOString()
+    };
+
+    const { error } = await supabaseClient.from('news').upsert(payload);
+    if (error) throw error;
+
+    msg.textContent = 'Berita berhasil disimpan.';
+    resetNewsForm();
+    await loadNewsAdmin();
+
+  } catch (err) {
+    msg.textContent = 'Gagal menyimpan berita: ' + err.message;
+  }
+}
+
+function editNews(id) {
+  const n = newsCache.find(item => item.id === id);
+  if (!n) return;
+
+  document.getElementById('news-id').value = n.id;
+  document.getElementById('news-title').value = n.title || '';
+  document.getElementById('news-excerpt').value = n.excerpt || '';
+  document.getElementById('news-category').value = n.category || 'Berita Organisasi';
+  document.getElementById('news-content').value = n.content || '';
+  document.getElementById('news-status').value = n.status || 'draft';
+  document.getElementById('news-cover').value = '';
+  document.getElementById('news-admin-message').textContent =
+    'Mengedit berita. Foto lama tetap digunakan jika tidak memilih foto baru.';
+
+  document.getElementById('news-form').scrollIntoView({ behavior: 'smooth' });
+}
+
+async function deleteNews(id) {
+  const n = newsCache.find(item => item.id === id);
+  if (!n || !confirm('Yakin ingin menghapus berita ini?')) return;
+
+  const { error } = await supabaseClient.from('news').delete().eq('id', id);
+
+  if (error) {
+    alert('Gagal menghapus berita: ' + error.message);
+    return;
+  }
+
+  if (n.cover_image) {
+    await supabaseClient.storage.from('news-photos').remove([n.cover_image]);
+  }
+
+  resetNewsForm();
+  await loadNewsAdmin();
+  alert('Berita berhasil dihapus.');
+}
+async function deleteOfficer(id) {
+  if(!confirm('Hapus data pengurus ini?'))return;
+  const o=officerCache.find(x=>x.id===id);
+  const {error}=await supabaseClient.from('officers').delete().eq('id',id);
+  if(error){alert(error.message);return;}
+  if(o?.photo_path) await supabaseClient.storage.from('officer-photos').remove([o.photo_path]);
+  await loadOfficersAdmin();
+  await loadOfficersPublic();
+}
+
+loadOfficersPublic();
+loadPublicNews();
+loadPublicAgendas();
+
+        // ==========================================
         // PENGATURAN TAMPILAN WEBSITE (CMS ADMIN)
         // ==========================================
+        const DEFAULT_LOGO_URL = 'https://res.cloudinary.com/dbbvwlmw/image/upload/f_auto,q_auto/apple-touch-icon';
         const DEFAULT_SITE_CONFIG = {
             logoUrl: '',
             primaryColor: '#002B7F',
@@ -1002,19 +2024,8 @@
             stat2: '3',
             stat3: '15+',
             footerAddress: 'Sekitar Kampus UNIBA Madura, Jl. Raya Lenteng, Batuan, Kabupaten Sumenep, Jawa Timur',
-            footerEmail: 'pmii.unibamadura@gmail.com'
+            footerEmail: 'pmiiunibamadura04@gmail.com'
         };
-
-        function loadSiteConfig() {
-            try {
-                const raw = localStorage.getItem(STORAGE_CONFIG_KEY);
-                if (!raw) return { ...DEFAULT_SITE_CONFIG };
-                return { ...DEFAULT_SITE_CONFIG, ...JSON.parse(raw) };
-            } catch (err) {
-                return { ...DEFAULT_SITE_CONFIG };
-            }
-        }
-
         function syncSettingsFormInputs(cfg) {
             document.getElementById('cfg-logo-url').value = cfg.logoUrl || '';
             document.getElementById('cfg-color-primary').value = cfg.primaryColor;
@@ -1031,7 +2042,7 @@
             document.getElementById('cfg-footer-email').value = cfg.footerEmail;
         }
 
-        let siteConfig = loadSiteConfig();
+        let siteConfig = { ...DEFAULT_SITE_CONFIG };
 
         function applySiteConfig(cfg) {
             let dynamicStyle = document.getElementById('admin-dynamic-theme');
@@ -1040,6 +2051,7 @@
                 dynamicStyle.id = 'admin-dynamic-theme';
                 document.head.appendChild(dynamicStyle);
             }
+
             dynamicStyle.textContent = `
                 .hero-pattern { background-color: ${cfg.primaryColor} !important; }
                 .bg-pmii-blue { background-color: ${cfg.primaryColor} !important; }
@@ -1050,19 +2062,7 @@
                 .border-pmii-yellow { border-color: ${cfg.accentColor} !important; }
             `;
 
-            // Logo
-            const logoSvg = document.getElementById('site-logo-svg');
-            const logoImg = document.getElementById('site-logo-img');
-            if (cfg.logoUrl) {
-                logoImg.src = cfg.logoUrl;
-                logoImg.classList.remove('hidden');
-                logoSvg.classList.add('hidden');
-            } else {
-                logoImg.classList.add('hidden');
-                logoSvg.classList.remove('hidden');
-            }
-
-            // Teks
+            document.getElementById('site-logo-img').src = DEFAULT_LOGO_URL;
             document.getElementById('site-brand-title').textContent = cfg.brandTitle;
             document.getElementById('site-brand-subtitle').textContent = cfg.brandSubtitle;
             document.getElementById('site-hero-tagline').textContent = cfg.heroTagline;
@@ -1075,13 +2075,31 @@
             document.getElementById('site-footer-email').textContent = cfg.footerEmail;
         }
 
-        // Terapkan konfigurasi tersimpan saat halaman dibuka
-        syncSettingsFormInputs(siteConfig);
-        applySiteConfig(siteConfig);
+        async function loadSiteConfigFromSupabase() {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('site_settings')
+                    .select('config')
+                    .eq('id', 1)
+                    .maybeSingle();
 
-        function handleSaveSiteSettings(e) {
-            e.preventDefault();
-            siteConfig = {
+                if (error) throw error;
+
+                siteConfig = {
+                    ...DEFAULT_SITE_CONFIG,
+                    ...(data && data.config ? data.config : {})
+                };
+            } catch (err) {
+                console.error('Gagal memuat pengaturan:', err);
+                siteConfig = { ...DEFAULT_SITE_CONFIG };
+            }
+
+            syncSettingsFormInputs(siteConfig);
+            applySiteConfig(siteConfig);
+        }
+
+        function getSiteConfigFromForm() {
+            return {
                 logoUrl: document.getElementById('cfg-logo-url').value.trim(),
                 primaryColor: document.getElementById('cfg-color-primary').value,
                 accentColor: document.getElementById('cfg-color-accent').value,
@@ -1096,28 +2114,107 @@
                 footerAddress: document.getElementById('cfg-footer-address').value.trim(),
                 footerEmail: document.getElementById('cfg-footer-email').value.trim()
             };
-            try {
-                localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(siteConfig));
-            } catch (err) {
-                // Abaikan jika penyimpanan browser diblokir
-            }
-            applySiteConfig(siteConfig);
-
-            const toast = document.getElementById('save-settings-toast');
-            toast.classList.remove('hidden');
-            setTimeout(() => toast.classList.add('hidden'), 3000);
         }
 
-        function resetSiteSettings() {
-            siteConfig = { ...DEFAULT_SITE_CONFIG };
-            try {
-                localStorage.removeItem(STORAGE_CONFIG_KEY);
-            } catch (err) {
-                // Abaikan jika penyimpanan browser diblokir
+        async function saveSiteConfigToSupabase(cfg) {
+            const { data: authData, error: authError } = await supabaseClient.auth.getUser();
+
+            if (authError) throw authError;
+            if (!authData.user) {
+                throw new Error('Silakan login sebagai admin terlebih dahulu.');
             }
+
+            const { data, error } = await supabaseClient
+                .from('site_settings')
+                .update({
+                    config: cfg,
+                    updated_by: authData.user.id,
+                    updated_at: new Date().toISOString()
+                })
+                .eq('id', 1)
+                .select('id')
+                .maybeSingle();
+
+            if (error) throw error;
+            if (!data) throw new Error('Pengaturan tidak tersimpan. Periksa izin admin Supabase.');
+
+            siteConfig = { ...DEFAULT_SITE_CONFIG, ...cfg };
             syncSettingsFormInputs(siteConfig);
             applySiteConfig(siteConfig);
         }
+
+        async function handleSaveSiteSettings(e) {
+            e.preventDefault();
+
+            const toast = document.getElementById('save-settings-toast');
+
+            try {
+                const newConfig = getSiteConfigFromForm();
+                await saveSiteConfigToSupabase(newConfig);
+
+                toast.textContent = 'Pengaturan berhasil disimpan dan diterapkan!';
+                toast.classList.remove('hidden');
+                setTimeout(() => toast.classList.add('hidden'), 3000);
+            } catch (err) {
+                console.error('Gagal menyimpan pengaturan:', err);
+                alert('Pengaturan gagal disimpan: ' + err.message);
+            }
+        }
+
+        async function resetSiteSettings() {
+            if (!confirm('Kembalikan semua pengaturan website ke bawaan?')) return;
+
+            try {
+                await saveSiteConfigToSupabase({ ...DEFAULT_SITE_CONFIG });
+                alert('Pengaturan bawaan berhasil diterapkan.');
+            } catch (err) {
+                console.error('Gagal mereset pengaturan:', err);
+                alert('Reset gagal: ' + err.message);
+            }
+        }
+
+        loadSiteConfigFromSupabase();
+        
     </script>
+
+<script id="pmii-motion-script">
+(() => {
+  const initMotion = () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const candidates = document.querySelectorAll('#tentang .grid > *, #kegiatan article, #tentang .text-center, #kegiatan .text-center, footer .grid > div');
+    candidates.forEach((el, i) => {
+      el.classList.add('reveal');
+      if (i % 3 === 1) el.classList.add('reveal-delay-1');
+      if (i % 3 === 2) el.classList.add('reveal-delay-2');
+      if (el.matches('article, #tentang .grid > *')) el.classList.add('motion-card');
+    });
+    if (reduce || !('IntersectionObserver' in window)) {
+      candidates.forEach(el => el.classList.add('is-visible'));
+    } else {
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+      }), {threshold:.12, rootMargin:'0px 0px -35px 0px'});
+      candidates.forEach(el => observer.observe(el));
+    }
+    const progress = document.getElementById('scroll-progress');
+    const topBtn = document.createElement('button');
+    topBtn.id = 'back-to-top'; topBtn.type = 'button'; topBtn.setAttribute('aria-label','Kembali ke atas');
+    topBtn.innerHTML = '<i data-lucide="arrow-up" class="w-5 h-5"></i>';
+    document.body.appendChild(topBtn);
+    topBtn.addEventListener('click', () => window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 520);
+      const nav = document.getElementById('navbar');
+      if (nav) nav.classList.toggle('shadow-xl', window.scrollY > 20);
+    };
+    window.addEventListener('scroll', update, {passive:true}); update();
+    if (window.lucide) window.lucide.createIcons();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMotion); else initMotion();
+})();
+</script>
+
 </body>
 </html>
